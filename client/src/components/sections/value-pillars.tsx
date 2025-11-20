@@ -13,7 +13,7 @@ export function ValuePillars() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-center">
           {VALUE_PILLARS.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
@@ -23,14 +23,15 @@ export function ValuePillars() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
                 viewport={{ once: true }}
+                className="h-full"
               >
-                <Card className="h-full border-none shadow-none bg-slate-50 hover:bg-blue-50 transition-colors duration-300">
+                <Card className="h-full border-none shadow-sm hover:shadow-md transition-all duration-300 bg-slate-50 hover:bg-blue-50/50">
                   <CardContent className="p-6 flex flex-col items-center text-center h-full">
-                    <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center mb-6 text-primary">
-                      <Icon className="w-7 h-7" />
+                    <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4 text-primary shrink-0">
+                      <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3">{pillar.title}</h3>
-                    <p className="text-slate-600 leading-relaxed">{pillar.description}</p>
+                    <h3 className="text-lg font-bold text-slate-900 mb-2">{pillar.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{pillar.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>

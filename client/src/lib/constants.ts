@@ -8,7 +8,12 @@ import {
   Truck, 
   Scale,
   Clock,
-  CheckCircle2
+  CheckCircle2,
+  Smartphone,
+  ClipboardCheck,
+  FileText,
+  Users,
+  Headphones
 } from "lucide-react";
 
 export const NAV_LINKS = [
@@ -44,24 +49,39 @@ export const SERVICES = [
 
 export const VALUE_PILLARS = [
   {
-    title: "100% Transparency",
-    description: "Clear quotations, no hidden costs, and open material pricing.",
-    icon: ShieldCheck,
+    title: "Verified Professionals",
+    description: "Only trusted, background-checked contractors & architects.",
+    icon: UserCheck,
   },
   {
-    title: "Verified Process",
-    description: "Standardized construction workflows ensuring quality at every stage.",
-    icon: FileCheck,
-  },
-  {
-    title: "Fixed Cost Estimates",
-    description: "Get a guaranteed price before we start. No budget shocks later.",
+    title: "Milestone-Based Payments",
+    description: "Pay safely as work progresses.",
     icon: IndianRupee,
   },
   {
-    title: "Dedicated Project Manager",
-    description: "One point of contact for updates, supervision, and coordination.",
-    icon: UserCheck,
+    title: "Real-Time Tracking",
+    description: "Daily updates, photos, and timeline transparency.",
+    icon: Smartphone,
+  },
+  {
+    title: "Quality Checks",
+    description: "Stage-wise inspections for assured build quality.",
+    icon: ClipboardCheck,
+  },
+  {
+    title: "Transparent Pricing",
+    description: "Clear budgets, no hidden charges.",
+    icon: FileText,
+  },
+  {
+    title: "Personalized Builder Match",
+    description: "Get the right team based on your needs.",
+    icon: Users,
+  },
+  {
+    title: "End-to-End Support",
+    description: "From planning to handover, everything in one platform.",
+    icon: Headphones,
   },
 ];
 
