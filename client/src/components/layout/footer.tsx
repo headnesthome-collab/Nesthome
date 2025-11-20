@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { NAV_LINKS } from "@/lib/constants";
+import logo from "@assets/2025-08-31 15.57.41_1763665942192.jpg";
 
 export function Footer() {
   return (
@@ -7,7 +8,7 @@ export function Footer() {
       <div className="container px-4 md:px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-white font-display">Nesthome</h3>
+            <img src={logo} alt="Nesthome Logo" className="h-16 w-auto object-contain mb-2 rounded-md" />
             <p className="text-sm text-slate-400">
               Building your dream home with transparency and trust. 
               Available in Indore and expanding soon.
