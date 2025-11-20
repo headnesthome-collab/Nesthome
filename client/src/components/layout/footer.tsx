@@ -30,11 +30,6 @@ export function Footer() {
                   <a className="hover:text-white transition-colors">Partner Login</a>
                 </Link>
               </li>
-              <li>
-                <Link href="/admin">
-                  <a className="hover:text-white transition-colors">Admin Login</a>
-                </Link>
-              </li>
             </ul>
           </div>
 
