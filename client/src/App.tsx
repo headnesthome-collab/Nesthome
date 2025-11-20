@@ -17,25 +17,38 @@ import AdminDashboard from "@/pages/admin";
 function Router() {
   return (
     <Switch>
-      {/* Admin route needs to be outside layout or handle it differently if layout has nav */}
-      <Route path="/admin">
-        <AdminDashboard />
-      </Route>
-      
-      {/* Public routes wrapped in Layout */}
-      <Route path="/:rest*">
+      <Route path="/admin" component={AdminDashboard} />
+      <Route path="/">
         <Layout>
-          <Switch>
-            <Route path="/" component={Home} />
-            <Route path="/services" component={Services} />
-            <Route path="/how-it-works" component={HowItWorks} />
-            <Route path="/partner-signup" component={PartnerSignup} />
-            <Route path="/about" component={About} />
-            <Route path="/contact" component={Contact} />
-            <Route component={NotFound} />
-          </Switch>
+          <Home />
         </Layout>
       </Route>
+      <Route path="/services">
+        <Layout>
+          <Services />
+        </Layout>
+      </Route>
+      <Route path="/how-it-works">
+        <Layout>
+          <HowItWorks />
+        </Layout>
+      </Route>
+      <Route path="/partner-signup">
+        <Layout>
+          <PartnerSignup />
+        </Layout>
+      </Route>
+      <Route path="/about">
+        <Layout>
+          <About />
+        </Layout>
+      </Route>
+      <Route path="/contact">
+        <Layout>
+          <Contact />
+        </Layout>
+      </Route>
+      <Route component={NotFound} />
     </Switch>
   );
 }
