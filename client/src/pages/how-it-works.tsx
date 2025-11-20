@@ -2,6 +2,7 @@ import { PROCESS_STEPS } from "@/lib/constants";
 import { LeadForm } from "@/components/forms/lead-form";
 import { Button } from "@/components/ui/button";
 import { CheckCircle } from "lucide-react";
+import { SEO } from "@/components/seo";
 
 export default function HowItWorks() {
   const detailedSteps = [
@@ -39,6 +40,10 @@ export default function HowItWorks() {
 
   return (
     <div className="py-12 md:py-24 bg-white min-h-screen">
+      <SEO 
+        title="How It Works" 
+        description="Understand the Nesthome construction process: From sharing plot details to transparent estimates, construction tracking, and final handover."
+      />
       <div className="container px-4 md:px-6">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-display">How Nesthome Works</h1>

@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { SEO } from "@/components/seo";
 
 export default function PartnerSignup() {
   const { toast } = useToast();
@@ -17,6 +18,10 @@ export default function PartnerSignup() {
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 md:py-24 flex items-center justify-center">
+      <SEO 
+        title="Partner With Us" 
+        description="Join Nesthome's network of verified contractors, architects, and material suppliers. Apply now to become a partner."
+      />
       <div className="container px-4 md:px-6 max-w-lg">
         <Card>
           <CardHeader className="text-center">

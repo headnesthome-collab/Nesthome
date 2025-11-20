@@ -1,8 +1,13 @@
 import { CheckCircle } from "lucide-react";
+import { SEO } from "@/components/seo";
 
 export default function About() {
   return (
     <div className="py-12 md:py-24 bg-white min-h-screen">
+      <SEO 
+        title="About Us" 
+        description="Nesthome is bringing transparency to India’s home-construction market. Our mission is to empower plot owners with trust, quality, and fixed timelines."
+      />
       <div className="container px-4 md:px-6 max-w-4xl mx-auto">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-display">About Nesthome</h1>

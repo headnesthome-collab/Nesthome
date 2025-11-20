@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { SEO } from "@/components/seo";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -19,6 +20,10 @@ export default function Contact() {
 
   return (
     <div className="py-12 md:py-24 bg-slate-50 min-h-screen">
+      <SEO 
+        title="Contact Us" 
+        description="Get in touch with Nesthome. Visit our office in Indore, call us, or send a message to start your home construction journey."
+      />
       <div className="container px-4 md:px-6">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-display">Contact Us</h1>

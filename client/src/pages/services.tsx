@@ -2,10 +2,15 @@ import { SERVICES } from "@/lib/constants";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/forms/lead-form";
+import { SEO } from "@/components/seo";
 
 export default function Services() {
   return (
     <div className="py-12 md:py-24 bg-slate-50 min-h-screen">
+      <SEO 
+        title="Services" 
+        description="Comprehensive home construction services in Indore: Architecture, Full Home Construction, Material Procurement, and Legal Approvals."
+      />
       <div className="container px-4 md:px-6">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-display">Our Services</h1>

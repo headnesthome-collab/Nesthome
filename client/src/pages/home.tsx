@@ -8,12 +8,17 @@ import { CityAvailability } from "@/components/sections/city-availability";
 import { LeadForm } from "@/components/forms/lead-form";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { SEO } from "@/components/seo";
 
 export default function Home() {
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
 
   return (
     <div className="flex flex-col min-h-screen">
+      <SEO 
+        title="Home" 
+        description="Build your dream home in Indore with Nesthome. Transparent pricing, fixed cost estimates, and verified partners for plot owners."
+      />
       <Hero onGetEstimate={() => setIsLeadFormOpen(true)} />
       <ValuePillars />
       <ProcessSteps />
