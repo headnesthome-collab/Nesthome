@@ -60,7 +60,10 @@ export function Footer() {
         <div className="border-t border-slate-800 mt-12 pt-8 text-center md:text-left">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-xs text-slate-500">
-              © {new Date().getFullYear()} Nesthome. All rights reserved.
+              © {new Date().getFullYear()} Nesthome. All rights reserved. 
+              <Link href="/admin">
+                <a className="text-slate-600 hover:text-slate-400 transition-colors ml-2 text-[10px]">[admin]</a>
+              </Link>
             </p>
             <p className="text-xs text-slate-500 max-w-md text-center md:text-right">
               Trust Note: Nesthome does not publicly display contractor details. All projects are delivered through our verified and managed partner network.
