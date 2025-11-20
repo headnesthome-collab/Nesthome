@@ -30,6 +30,11 @@ export function Footer() {
                   <a className="hover:text-white transition-colors">Partner Login</a>
                 </Link>
               </li>
+              <li>
+                <Link href="/admin">
+                  <a className="hover:text-white transition-colors">Admin Login</a>
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -39,7 +44,7 @@ export function Footer() {
               <li>Architecture & Design</li>
               <li>Construction</li>
               <li>Project Monitoring</li>
-              <li>Legal Approvals</li>
+              <li>Material Procurement</li>
             </ul>
           </div>
 

@@ -8,7 +8,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -67,14 +66,26 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
   function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     
-    // Simulate API call
+    // Simulate API call & Local Persistence for Prototype
     setTimeout(() => {
-      console.log(values);
+      const newLead = {
+        ...values,
+        id: crypto.randomUUID(),
+        submittedAt: new Date().toISOString(),
+        status: "New"
+      };
+
+      const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
+      const updatedLeads = [newLead, ...existingLeads];
+      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+      
+      console.log("Lead Saved:", newLead);
+
       setIsSubmitting(false);
       setShow(false);
       toast({
         title: "Request Submitted!",
-        description: "We have received your details. Our team will contact you on WhatsApp shortly.",
+        description: "We have received your details. Our team will contact you shortly.",
       });
       form.reset();
     }, 1500);

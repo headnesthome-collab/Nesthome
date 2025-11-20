@@ -39,12 +39,7 @@ export const SERVICES = [
     title: "Material Procurement",
     description: "Sourcing high-quality materials at transparent prices directly from manufacturers.",
     icon: Truck,
-  },
-  {
-    title: "Legal & Approvals",
-    description: "Handling all municipal approvals, paperworks, and legal compliances.",
-    icon: Scale,
-  },
+  }
 ];
 
 export const VALUE_PILLARS = [
