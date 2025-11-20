@@ -7,13 +7,13 @@ export function ValuePillars() {
     <section className="py-16 md:py-24 bg-white">
       <div className="container px-4 md:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Why homeowners trust Nesthome</h2>
-          <p className="text-slate-600 max-w-2xl mx-auto">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 mb-4">Why homeowners trust Nesthome</h2>
+          <p className="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">
             We've reimagined the construction process to put you in control.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-center">
+        <div className="flex flex-wrap justify-center gap-6">
           {VALUE_PILLARS.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
@@ -23,7 +23,7 @@ export function ValuePillars() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
                 viewport={{ once: true }}
-                className="h-full"
+                className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]"
               >
                 <Card className="h-full border-none shadow-sm hover:shadow-md transition-all duration-300 bg-slate-50 hover:bg-blue-50/50">
                   <CardContent className="p-6 flex flex-col items-center text-center h-full">

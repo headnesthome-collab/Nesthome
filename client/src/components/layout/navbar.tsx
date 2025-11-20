@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { NAV_LINKS } from "@/lib/constants";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import logo from "@assets/2025-08-31 15.57.41_1763665942192.jpg";
@@ -17,7 +17,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link href="/">
             <a className="flex items-center gap-2 font-display text-xl font-bold tracking-tighter text-primary">
-              <img src={logo} alt="Nesthome Logo" className="h-12 w-auto object-contain" />
+              <img src={logo} alt="Nesthome Logo" className="h-10 md:h-12 w-auto object-contain" />
             </a>
           </Link>
         </div>
@@ -61,7 +61,7 @@ export function Navbar() {
               <div className="flex flex-col gap-6 pt-10">
                 <Link href="/">
                   <a className="flex items-center gap-2 font-display text-xl font-bold text-primary" onClick={() => setIsOpen(false)}>
-                    <img src={logo} alt="Nesthome Logo" className="h-12 w-auto object-contain" />
+                    <img src={logo} alt="Nesthome Logo" className="h-10 w-auto object-contain" />
                   </a>
                 </Link>
                 <div className="flex flex-col gap-4">
