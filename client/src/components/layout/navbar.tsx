@@ -6,10 +6,12 @@ import { Menu } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import logo from "@assets/2025-08-31 15.57.41_1763665942192.jpg";
+import { LeadForm } from "@/components/forms/lead-form";
 
 export function Navbar() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -46,7 +48,7 @@ export function Navbar() {
               Partner with us
             </Button>
           </Link>
-          <Button size="sm">Get My Estimate</Button>
+          <Button size="sm" onClick={() => setIsLeadFormOpen(true)}>Get My Estimate</Button>
         </div>
 
         {/* Mobile Nav */}
@@ -86,12 +88,22 @@ export function Navbar() {
                     </a>
                   </Link>
                 </div>
-                <Button className="mt-4" onClick={() => setIsOpen(false)}>Get My Estimate</Button>
+                <Button 
+                  className="mt-4" 
+                  onClick={() => {
+                    setIsOpen(false);
+                    setIsLeadFormOpen(true);
+                  }}
+                >
+                  Get My Estimate
+                </Button>
               </div>
             </SheetContent>
           </Sheet>
         </div>
       </div>
+
+      <LeadForm open={isLeadFormOpen} onOpenChange={setIsLeadFormOpen} />
     </nav>
   );
 }
