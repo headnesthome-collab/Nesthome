@@ -17,7 +17,9 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <SEO 
         title="Home" 
-        description="Build your dream home in Indore with Nesthome. Transparent pricing, fixed cost estimates, and verified partners for plot owners."
+        description="Nesthome helps you find verified contractors, accurate construction costs, and a secure home-building experience in Indore. No fraud, no guesswork, only transparency."
+        keywords="house construction Indore, contractors in Indore, home builder Indore, construction cost calculator, verified contractors"
+        canonical="https://yourdomain.com/"
       />
       <Hero onGetEstimate={() => setIsLeadFormOpen(true)} />
       <ValuePillars />
