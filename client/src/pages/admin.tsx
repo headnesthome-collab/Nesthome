@@ -64,8 +64,19 @@ export default function AdminDashboard() {
     };
 
     window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
-  }, []);
+
+    // Auto-refresh every 2 seconds to check for new leads when authenticated
+    const refreshInterval = setInterval(() => {
+      if (isAuthenticated) {
+        loadLeads();
+      }
+    }, 2000);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      clearInterval(refreshInterval);
+    };
+  }, [isAuthenticated]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
