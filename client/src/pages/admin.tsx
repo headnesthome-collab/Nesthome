@@ -65,12 +65,12 @@ export default function AdminDashboard() {
 
     window.addEventListener("storage", handleStorageChange);
 
-    // Auto-refresh every 1 second to check for new leads when authenticated
+    // Auto-refresh every 500ms to check for new leads when authenticated
     const refreshInterval = setInterval(() => {
       if (isAuthenticated) {
         loadLeads();
       }
-    }, 1000);
+    }, 500);
 
     return () => {
       window.removeEventListener("storage", handleStorageChange);

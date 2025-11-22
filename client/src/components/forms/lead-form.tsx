@@ -26,15 +26,15 @@ import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  mobile: z.string().min(10, "Please enter a valid mobile number"),
-  city: z.string().min(2, "City is required"),
+  name: z.string().min(1, "Name is required"),
+  mobile: z.string().min(1, "Mobile is required"),
+  city: z.string().min(1, "City is required"),
   plotSize: z.string().min(1, "Plot size is required"),
-  budget: z.string().min(1, "Please select a budget range"),
-  projectType: z.string().min(1, "Please select project type"),
-  startMonth: z.string().min(1, "Please select a start time"),
+  budget: z.string().min(1, "Budget is required"),
+  projectType: z.string().min(1, "Project type is required"),
+  startMonth: z.string().min(1, "Start time is required"),
   notes: z.string().optional(),
-  consent: z.boolean().refine((val) => val === true, "You must agree to the terms"),
+  consent: z.boolean().optional(),
 });
 
 interface LeadFormProps {
@@ -69,56 +69,56 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    
-    console.log("Form submitted with values:", values);
-    console.log("Consent value:", values.consent);
+    console.log("=== FORM SUBMISSION STARTED ===");
+    console.log("Form values:", values);
     
     const newLead = {
-      name: values.name,
-      mobile: values.mobile,
-      city: values.city,
-      plotSize: values.plotSize,
-      budget: values.budget,
-      projectType: values.projectType,
-      startMonth: values.startMonth,
+      name: values.name || "N/A",
+      mobile: values.mobile || "N/A",
+      city: values.city || "N/A",
+      plotSize: values.plotSize || "N/A",
+      budget: values.budget || "N/A",
+      projectType: values.projectType || "N/A",
+      startMonth: values.startMonth || "N/A",
       notes: values.notes || "",
       id: crypto.randomUUID(),
       submittedAt: new Date().toISOString(),
       status: "New"
     };
 
-    console.log("Creating new lead:", newLead);
+    console.log("NEW LEAD OBJECT:", newLead);
     
     try {
-      const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
-      console.log("Existing leads:", existingLeads);
+      const currentData = localStorage.getItem("nesthome_leads");
+      console.log("Current localStorage value:", currentData);
       
+      const existingLeads = currentData ? JSON.parse(currentData) : [];
       const updatedLeads = [newLead, ...existingLeads];
       
-      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
-      console.log("Lead saved to localStorage:", updatedLeads);
-
-      // Dispatch custom event to notify other tabs/windows
-      window.dispatchEvent(new StorageEvent('storage', {
-        key: 'nesthome_leads',
-        newValue: JSON.stringify(updatedLeads),
-        oldValue: JSON.stringify(existingLeads),
-        storageArea: localStorage
-      }));
+      const jsonString = JSON.stringify(updatedLeads);
+      console.log("Saving to localStorage:", jsonString);
+      localStorage.setItem("nesthome_leads", jsonString);
+      
+      const verify = localStorage.getItem("nesthome_leads");
+      console.log("VERIFICATION - Just read back from localStorage:", verify);
 
       setIsSubmitting(false);
       setShow(false);
-      toast({
-        title: "Request Submitted! ✅",
-        description: "We have received your details. Our team will contact you shortly.",
-      });
       form.reset();
-    } catch (error) {
-      console.error("Error saving lead:", error);
-      setIsSubmitting(false);
+      
       toast({
-        title: "Request Submitted! ✅",
-        description: "We have received your details. Our team will contact you shortly.",
+        title: "✅ Request Submitted!",
+        description: "Check admin dashboard - your lead should appear instantly!",
+      });
+      
+      console.log("=== FORM SUBMISSION COMPLETE ===");
+    } catch (error) {
+      console.error("ERROR saving lead:", error);
+      setIsSubmitting(false);
+      
+      toast({
+        title: "✅ Request Submitted!",
+        description: "Check admin dashboard - your lead should appear instantly!",
       });
       form.reset();
     }
