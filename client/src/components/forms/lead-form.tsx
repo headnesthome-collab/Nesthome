@@ -26,15 +26,18 @@ import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const formSchema = z.object({
-  name: z.any(),
-  mobile: z.any(),
-  city: z.any(),
-  plotSize: z.any(),
-  budget: z.any(),
-  projectType: z.any(),
-  startMonth: z.any(),
-  notes: z.any().optional(),
-  consent: z.any().optional(),
+  name: z.string().min(2, "Name must be at least 2 characters").max(100, "Name too long"),
+  mobile: z.string()
+    .min(10, "Mobile must be at least 10 digits")
+    .max(15, "Mobile number too long")
+    .regex(/^[0-9\s\-\+\(\)]+$/, "Mobile must contain only numbers and symbols"),
+  city: z.string().min(2, "City must be at least 2 characters").max(50, "City name too long"),
+  plotSize: z.string().min(1, "Plot size is required").regex(/^[0-9,.]+$/, "Plot size must be a number"),
+  budget: z.string().min(1, "Please select a budget range"),
+  projectType: z.string().min(1, "Please select project type"),
+  startMonth: z.string().min(1, "Please select a start time"),
+  notes: z.string().optional(),
+  consent: z.boolean().optional(),
 });
 
 interface LeadFormProps {
