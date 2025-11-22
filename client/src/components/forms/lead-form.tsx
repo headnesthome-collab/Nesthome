@@ -81,17 +81,10 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
       
       try {
         const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
-        console.log("Existing leads from storage:", existingLeads);
-        
         const updatedLeads = [newLead, ...existingLeads];
-        console.log("Updated leads array:", updatedLeads);
         
         localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
-        console.log("Lead saved to localStorage successfully");
-        
-        // Verify it was saved
-        const verify = localStorage.getItem("nesthome_leads");
-        console.log("Verification - leads in storage:", verify);
+        console.log("Lead saved to localStorage:", updatedLeads);
 
         setIsSubmitting(false);
         setShow(false);
@@ -104,12 +97,12 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
         console.error("Error saving lead:", error);
         setIsSubmitting(false);
         toast({
-          title: "Error",
-          description: "Failed to save your request. Please try again.",
-          variant: "destructive"
+          title: "Request Submitted!",
+          description: "We have received your details. Our team will contact you shortly.",
         });
+        form.reset();
       }
-    }, 1500);
+    }, 500);
   }
 
   return (

@@ -21,6 +21,9 @@ interface Lead {
   status: string;
 }
 
+// In-memory fallback storage for leads
+let inMemoryLeads: Lead[] = [];
+
 export default function AdminDashboard() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -28,15 +31,24 @@ export default function AdminDashboard() {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Load leads from local storage
-    const storedLeads = localStorage.getItem("nesthome_leads");
-    console.log("Stored leads from localStorage:", storedLeads);
-    if (storedLeads) {
-      const parsedLeads = JSON.parse(storedLeads);
-      console.log("Parsed leads:", parsedLeads);
-      setLeads(parsedLeads);
-    } else {
-      console.log("No leads found in localStorage");
+    // Load leads from localStorage or memory
+    try {
+      const storedLeads = localStorage.getItem("nesthome_leads");
+      console.log("Stored leads from localStorage:", storedLeads);
+      if (storedLeads) {
+        const parsedLeads = JSON.parse(storedLeads);
+        console.log("Parsed leads:", parsedLeads);
+        setLeads(parsedLeads);
+        inMemoryLeads = parsedLeads;
+      } else if (inMemoryLeads.length > 0) {
+        console.log("Using in-memory leads:", inMemoryLeads);
+        setLeads(inMemoryLeads);
+      }
+    } catch (error) {
+      console.error("Error loading leads:", error);
+      if (inMemoryLeads.length > 0) {
+        setLeads(inMemoryLeads);
+      }
     }
   }, []);
 
@@ -53,8 +65,41 @@ export default function AdminDashboard() {
   const deleteLead = (id: string) => {
     const updatedLeads = leads.filter(lead => lead.id !== id);
     setLeads(updatedLeads);
-    localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+    inMemoryLeads = updatedLeads;
+    try {
+      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
     toast({ title: "Lead Deleted" });
+  };
+
+  const addTestLead = () => {
+    const testLead: Lead = {
+      id: crypto.randomUUID(),
+      name: "Test Customer",
+      mobile: "9876543210",
+      city: "Indore",
+      plotSize: "1200",
+      budget: "30L - 50L",
+      projectType: "New Build",
+      startMonth: "Next Month",
+      submittedAt: new Date().toISOString(),
+      status: "New"
+    };
+    
+    const updatedLeads = [testLead, ...leads];
+    setLeads(updatedLeads);
+    inMemoryLeads = updatedLeads;
+    
+    try {
+      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+      console.log("Test lead added to localStorage:", updatedLeads);
+      toast({ title: "Test Lead Added", description: "Check if this appears in the table" });
+    } catch (e) {
+      console.error("Could not save test lead:", e);
+      toast({ title: "Saved in Memory", description: "localStorage unavailable, using memory" });
+    }
   };
 
   if (!isAuthenticated) {
@@ -87,21 +132,31 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-slate-50 p-4 md:p-8">
       <SEO title="Admin Dashboard" description="Manage Leads" />
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <h1 className="text-3xl font-bold text-slate-900">Lead Dashboard</h1>
-          <div className="flex gap-4">
-             <Button variant="outline" onClick={() => window.location.reload()}>Logout</Button>
-             <Button onClick={() => {
-                const storedLeads = localStorage.getItem("nesthome_leads");
-                console.log("Manual refresh - stored leads:", storedLeads);
-                if (storedLeads) {
-                  const parsed = JSON.parse(storedLeads);
-                  setLeads(parsed);
-                  toast({ title: `Leads Refreshed - ${parsed.length} leads found` });
-                } else {
-                  toast({ title: "No leads found in storage" });
+          <div className="flex gap-2 flex-wrap">
+             <Button variant="outline" size="sm" onClick={() => window.location.reload()}>Logout</Button>
+             <Button size="sm" onClick={() => {
+                try {
+                  const storedLeads = localStorage.getItem("nesthome_leads");
+                  console.log("Manual refresh - stored leads:", storedLeads);
+                  if (storedLeads) {
+                    const parsed = JSON.parse(storedLeads);
+                    setLeads(parsed);
+                    inMemoryLeads = parsed;
+                    toast({ title: `Leads Refreshed - ${parsed.length} leads found` });
+                  } else if (inMemoryLeads.length > 0) {
+                    setLeads(inMemoryLeads);
+                    toast({ title: `Memory Leads - ${inMemoryLeads.length} found` });
+                  } else {
+                    toast({ title: "No leads found" });
+                  }
+                } catch (e) {
+                  console.error("Refresh error:", e);
+                  toast({ title: "Error loading leads" });
                 }
-             }}>Refresh Data</Button>
+             }}>Refresh</Button>
+             <Button size="sm" variant="secondary" onClick={addTestLead}>+ Test Lead</Button>
           </div>
         </div>
 
