@@ -117,6 +117,44 @@ export default function AdminDashboard() {
     }
   };
 
+  const downloadCSV = () => {
+    if (leads.length === 0) {
+      toast({ title: "No leads to download" });
+      return;
+    }
+
+    const headers = ["Date", "Name", "Mobile", "City", "Plot Size", "Budget", "Project Type", "Timeline", "Notes", "Status"];
+    const rows = leads.map(lead => [
+      new Date(lead.submittedAt).toLocaleString(),
+      lead.name,
+      lead.mobile,
+      lead.city,
+      lead.plotSize,
+      lead.budget,
+      lead.projectType,
+      lead.startMonth,
+      lead.notes || "",
+      lead.status
+    ]);
+
+    const csvContent = [
+      headers.join(","),
+      ...rows.map(row => row.map(cell => `"${cell}"`).join(","))
+    ].join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `nesthome-leads-${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = "hidden";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    toast({ title: "Downloaded!", description: `${leads.length} leads exported to CSV` });
+  };
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
@@ -150,7 +188,7 @@ export default function AdminDashboard() {
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <h1 className="text-3xl font-bold text-slate-900">Lead Dashboard</h1>
           <div className="flex gap-2 flex-wrap">
-             <Button variant="outline" size="sm" onClick={() => window.location.reload()}>Logout</Button>
+             <Button size="sm" onClick={downloadCSV} data-testid="button-download-csv">📥 Download CSV</Button>
              <Button size="sm" onClick={() => {
                 try {
                   const storedLeads = localStorage.getItem("nesthome_leads");
@@ -172,6 +210,7 @@ export default function AdminDashboard() {
                 }
              }}>Refresh</Button>
              <Button size="sm" variant="secondary" onClick={addTestLead}>+ Test Lead</Button>
+             <Button variant="outline" size="sm" onClick={() => window.location.reload()}>Logout</Button>
           </div>
         </div>
 
