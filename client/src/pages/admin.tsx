@@ -184,7 +184,7 @@ export default function AdminDashboard() {
                 onChange={(e) => setPassword(e.target.value)}
               />
               <Button type="submit" className="w-full">Login</Button>
-              <p className="text-xs text-center text-muted-foreground">Hint: admin123</p>
+              <p className="text-xs text-center text-muted-foreground">Contact Nesthome team if you forgot your password</p>
             </form>
           </CardContent>
         </Card>
