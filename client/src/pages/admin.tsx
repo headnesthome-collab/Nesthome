@@ -32,24 +32,39 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     // Load leads from localStorage or memory
-    try {
-      const storedLeads = localStorage.getItem("nesthome_leads");
-      console.log("Stored leads from localStorage:", storedLeads);
-      if (storedLeads) {
-        const parsedLeads = JSON.parse(storedLeads);
-        console.log("Parsed leads:", parsedLeads);
-        setLeads(parsedLeads);
-        inMemoryLeads = parsedLeads;
-      } else if (inMemoryLeads.length > 0) {
-        console.log("Using in-memory leads:", inMemoryLeads);
-        setLeads(inMemoryLeads);
+    const loadLeads = () => {
+      try {
+        const storedLeads = localStorage.getItem("nesthome_leads");
+        console.log("Stored leads from localStorage:", storedLeads);
+        if (storedLeads) {
+          const parsedLeads = JSON.parse(storedLeads);
+          console.log("Parsed leads:", parsedLeads);
+          setLeads(parsedLeads);
+          inMemoryLeads = parsedLeads;
+        } else if (inMemoryLeads.length > 0) {
+          console.log("Using in-memory leads:", inMemoryLeads);
+          setLeads(inMemoryLeads);
+        }
+      } catch (error) {
+        console.error("Error loading leads:", error);
+        if (inMemoryLeads.length > 0) {
+          setLeads(inMemoryLeads);
+        }
       }
-    } catch (error) {
-      console.error("Error loading leads:", error);
-      if (inMemoryLeads.length > 0) {
-        setLeads(inMemoryLeads);
+    };
+
+    loadLeads();
+
+    // Listen for storage changes (new leads submitted from form)
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === "nesthome_leads") {
+        console.log("Storage changed, reloading leads...");
+        loadLeads();
       }
-    }
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
 
   const handleLogin = (e: React.FormEvent) => {
