@@ -18,9 +18,9 @@ export function Navbar() {
       <div className="container flex h-16 items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-2">
           <Link href="/">
-            <a className="flex items-center gap-2 font-display text-xl font-bold tracking-tighter text-primary">
+            <span className="flex items-center gap-2 font-display text-xl font-bold tracking-tighter text-primary cursor-pointer">
               <img src={logo} alt="Nesthome Logo" className="h-10 md:h-12 w-auto object-contain" />
-            </a>
+            </span>
           </Link>
         </div>
 
@@ -28,16 +28,16 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-6">
           {NAV_LINKS.map((link) => (
             <Link key={link.href} href={link.href}>
-              <a
+              <span
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
+                  "text-sm font-medium transition-colors hover:text-primary cursor-pointer",
                   location === link.href
                     ? "text-primary"
                     : "text-muted-foreground"
                 )}
               >
                 {link.label}
-              </a>
+              </span>
             </Link>
           ))}
         </div>
@@ -62,16 +62,16 @@ export function Navbar() {
             <SheetContent side="right">
               <div className="flex flex-col gap-6 pt-10">
                 <Link href="/">
-                  <a className="flex items-center gap-2 font-display text-xl font-bold text-primary" onClick={() => setIsOpen(false)}>
+                  <span className="flex items-center gap-2 font-display text-xl font-bold text-primary cursor-pointer" onClick={() => setIsOpen(false)}>
                     <img src={logo} alt="Nesthome Logo" className="h-10 w-auto object-contain" />
-                  </a>
+                  </span>
                 </Link>
                 <div className="flex flex-col gap-4">
                   {NAV_LINKS.map((link) => (
                     <Link key={link.href} href={link.href}>
-                      <a
+                      <span
                         className={cn(
-                          "text-lg font-medium transition-colors hover:text-primary",
+                          "text-lg font-medium transition-colors hover:text-primary cursor-pointer",
                           location === link.href
                             ? "text-primary"
                             : "text-muted-foreground"
@@ -79,13 +79,13 @@ export function Navbar() {
                         onClick={() => setIsOpen(false)}
                       >
                         {link.label}
-                      </a>
+                      </span>
                     </Link>
                   ))}
                   <Link href="/partner-signup">
-                    <a className="text-lg font-medium text-muted-foreground hover:text-primary" onClick={() => setIsOpen(false)}>
+                    <span className="text-lg font-medium text-muted-foreground hover:text-primary cursor-pointer" onClick={() => setIsOpen(false)}>
                       Partner with us
-                    </a>
+                    </span>
                   </Link>
                 </div>
                 <Button 
