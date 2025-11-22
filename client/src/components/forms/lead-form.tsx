@@ -26,15 +26,15 @@ import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const formSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  mobile: z.string().min(1, "Mobile is required"),
-  city: z.string().min(1, "City is required"),
-  plotSize: z.string().min(1, "Plot size is required"),
-  budget: z.string().min(1, "Budget is required"),
-  projectType: z.string().min(1, "Project type is required"),
-  startMonth: z.string().min(1, "Start time is required"),
-  notes: z.string().optional(),
-  consent: z.boolean().optional(),
+  name: z.any(),
+  mobile: z.any(),
+  city: z.any(),
+  plotSize: z.any(),
+  budget: z.any(),
+  projectType: z.any(),
+  startMonth: z.any(),
+  notes: z.any().optional(),
+  consent: z.any().optional(),
 });
 
 interface LeadFormProps {
@@ -68,59 +68,42 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log("FORM SUBMIT TRIGGERED");
     setIsSubmitting(true);
-    console.log("=== FORM SUBMISSION STARTED ===");
-    console.log("Form values:", values);
-    
-    const newLead = {
-      name: values.name || "N/A",
-      mobile: values.mobile || "N/A",
-      city: values.city || "N/A",
-      plotSize: values.plotSize || "N/A",
-      budget: values.budget || "N/A",
-      projectType: values.projectType || "N/A",
-      startMonth: values.startMonth || "N/A",
-      notes: values.notes || "",
-      id: crypto.randomUUID(),
-      submittedAt: new Date().toISOString(),
-      status: "New"
-    };
-
-    console.log("NEW LEAD OBJECT:", newLead);
     
     try {
-      const currentData = localStorage.getItem("nesthome_leads");
-      console.log("Current localStorage value:", currentData);
-      
-      const existingLeads = currentData ? JSON.parse(currentData) : [];
-      const updatedLeads = [newLead, ...existingLeads];
-      
-      const jsonString = JSON.stringify(updatedLeads);
-      console.log("Saving to localStorage:", jsonString);
-      localStorage.setItem("nesthome_leads", jsonString);
-      
-      const verify = localStorage.getItem("nesthome_leads");
-      console.log("VERIFICATION - Just read back from localStorage:", verify);
+      const newLead = {
+        name: String(values.name || "N/A"),
+        mobile: String(values.mobile || "N/A"),
+        city: String(values.city || "N/A"),
+        plotSize: String(values.plotSize || "N/A"),
+        budget: String(values.budget || "N/A"),
+        projectType: String(values.projectType || "N/A"),
+        startMonth: String(values.startMonth || "N/A"),
+        notes: String(values.notes || ""),
+        id: crypto.randomUUID(),
+        submittedAt: new Date().toISOString(),
+        status: "New"
+      };
 
+      const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
+      const updatedLeads = [newLead, ...existingLeads];
+      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+
+      console.log("✅ LEAD SAVED:", newLead);
+      
       setIsSubmitting(false);
       setShow(false);
       form.reset();
       
       toast({
-        title: "✅ Request Submitted!",
-        description: "Check admin dashboard - your lead should appear instantly!",
+        title: "✅ SUBMITTED!",
+        description: "Refresh admin to see your lead!",
       });
-      
-      console.log("=== FORM SUBMISSION COMPLETE ===");
     } catch (error) {
-      console.error("ERROR saving lead:", error);
+      console.error("Submit error:", error);
       setIsSubmitting(false);
-      
-      toast({
-        title: "✅ Request Submitted!",
-        description: "Check admin dashboard - your lead should appear instantly!",
-      });
-      form.reset();
+      toast({ title: "Error submitting" });
     }
   }
 
