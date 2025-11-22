@@ -27,11 +27,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
-  mobile: z.string().regex(/^[6-9]\d{9}$/, "Please enter a valid 10-digit mobile number"),
+  mobile: z.string().min(10, "Please enter a valid mobile number"),
   city: z.string().min(2, "City is required"),
   plotSize: z.string().min(1, "Plot size is required"),
   budget: z.string().min(1, "Please select a budget range"),
-  projectType: z.enum(["New Build", "Extension", "Renovation"]),
+  projectType: z.string().min(1, "Please select project type"),
   startMonth: z.string().min(1, "Please select a start time"),
   notes: z.string().optional(),
   consent: z.boolean().refine((val) => val === true, "You must agree to the terms"),
