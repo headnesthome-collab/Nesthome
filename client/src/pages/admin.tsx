@@ -30,8 +30,13 @@ export default function AdminDashboard() {
   useEffect(() => {
     // Load leads from local storage
     const storedLeads = localStorage.getItem("nesthome_leads");
+    console.log("Stored leads from localStorage:", storedLeads);
     if (storedLeads) {
-      setLeads(JSON.parse(storedLeads));
+      const parsedLeads = JSON.parse(storedLeads);
+      console.log("Parsed leads:", parsedLeads);
+      setLeads(parsedLeads);
+    } else {
+      console.log("No leads found in localStorage");
     }
   }, []);
 
@@ -88,8 +93,14 @@ export default function AdminDashboard() {
              <Button variant="outline" onClick={() => window.location.reload()}>Logout</Button>
              <Button onClick={() => {
                 const storedLeads = localStorage.getItem("nesthome_leads");
-                if (storedLeads) setLeads(JSON.parse(storedLeads));
-                toast({ title: "Leads Refreshed" });
+                console.log("Manual refresh - stored leads:", storedLeads);
+                if (storedLeads) {
+                  const parsed = JSON.parse(storedLeads);
+                  setLeads(parsed);
+                  toast({ title: `Leads Refreshed - ${parsed.length} leads found` });
+                } else {
+                  toast({ title: "No leads found in storage" });
+                }
              }}>Refresh Data</Button>
           </div>
         </div>
