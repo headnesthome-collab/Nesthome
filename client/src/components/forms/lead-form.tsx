@@ -53,56 +53,75 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    mode: "onChange",
     defaultValues: {
       name: "",
       mobile: "",
       city: "",
       plotSize: "",
+      budget: "",
+      projectType: "New Build",
+      startMonth: "",
       notes: "",
       consent: false,
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     
     console.log("Form submitted with values:", values);
+    console.log("Consent value:", values.consent);
     
-    // Simulate API call & Local Persistence for Prototype
-    setTimeout(() => {
-      const newLead = {
-        ...values,
-        id: crypto.randomUUID(),
-        submittedAt: new Date().toISOString(),
-        status: "New"
-      };
+    const newLead = {
+      name: values.name,
+      mobile: values.mobile,
+      city: values.city,
+      plotSize: values.plotSize,
+      budget: values.budget,
+      projectType: values.projectType,
+      startMonth: values.startMonth,
+      notes: values.notes || "",
+      id: crypto.randomUUID(),
+      submittedAt: new Date().toISOString(),
+      status: "New"
+    };
 
-      console.log("Creating new lead:", newLead);
+    console.log("Creating new lead:", newLead);
+    
+    try {
+      const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
+      console.log("Existing leads:", existingLeads);
       
-      try {
-        const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
-        const updatedLeads = [newLead, ...existingLeads];
-        
-        localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
-        console.log("Lead saved to localStorage:", updatedLeads);
+      const updatedLeads = [newLead, ...existingLeads];
+      
+      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+      console.log("Lead saved to localStorage:", updatedLeads);
 
-        setIsSubmitting(false);
-        setShow(false);
-        toast({
-          title: "Request Submitted!",
-          description: "We have received your details. Our team will contact you shortly.",
-        });
-        form.reset();
-      } catch (error) {
-        console.error("Error saving lead:", error);
-        setIsSubmitting(false);
-        toast({
-          title: "Request Submitted!",
-          description: "We have received your details. Our team will contact you shortly.",
-        });
-        form.reset();
-      }
-    }, 500);
+      // Dispatch custom event to notify other tabs/windows
+      window.dispatchEvent(new StorageEvent('storage', {
+        key: 'nesthome_leads',
+        newValue: JSON.stringify(updatedLeads),
+        oldValue: JSON.stringify(existingLeads),
+        storageArea: localStorage
+      }));
+
+      setIsSubmitting(false);
+      setShow(false);
+      toast({
+        title: "Request Submitted! ✅",
+        description: "We have received your details. Our team will contact you shortly.",
+      });
+      form.reset();
+    } catch (error) {
+      console.error("Error saving lead:", error);
+      setIsSubmitting(false);
+      toast({
+        title: "Request Submitted! ✅",
+        description: "We have received your details. Our team will contact you shortly.",
+      });
+      form.reset();
+    }
   }
 
   return (
