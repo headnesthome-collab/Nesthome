@@ -21,13 +21,13 @@ export function Footer() {
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
-                    <a className="hover:text-white transition-colors">{link.label}</a>
+                    <span className="hover:text-white transition-colors cursor-pointer">{link.label}</span>
                   </Link>
                 </li>
               ))}
               <li>
                 <Link href="/partner-signup">
-                  <a className="hover:text-white transition-colors">Partner Login</a>
+                  <span className="hover:text-white transition-colors cursor-pointer">Partner Login</span>
                 </Link>
               </li>
             </ul>
@@ -62,7 +62,7 @@ export function Footer() {
             <p className="text-xs text-slate-500">
               © {new Date().getFullYear()} Nesthome. All rights reserved. 
               <Link href="/admin">
-                <a className="text-slate-600 hover:text-slate-400 transition-colors ml-2 text-[10px]">[admin]</a>
+                <span className="text-slate-600 hover:text-slate-400 transition-colors ml-2 text-[10px] cursor-pointer">[admin]</span>
               </Link>
             </p>
             <p className="text-xs text-slate-500 max-w-md text-center md:text-right">
