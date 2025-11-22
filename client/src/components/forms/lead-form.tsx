@@ -66,6 +66,8 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
   function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     
+    console.log("Form submitted with values:", values);
+    
     // Simulate API call & Local Persistence for Prototype
     setTimeout(() => {
       const newLead = {
@@ -75,19 +77,38 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
         status: "New"
       };
 
-      const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
-      const updatedLeads = [newLead, ...existingLeads];
-      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+      console.log("Creating new lead:", newLead);
       
-      console.log("Lead Saved:", newLead);
+      try {
+        const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
+        console.log("Existing leads from storage:", existingLeads);
+        
+        const updatedLeads = [newLead, ...existingLeads];
+        console.log("Updated leads array:", updatedLeads);
+        
+        localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+        console.log("Lead saved to localStorage successfully");
+        
+        // Verify it was saved
+        const verify = localStorage.getItem("nesthome_leads");
+        console.log("Verification - leads in storage:", verify);
 
-      setIsSubmitting(false);
-      setShow(false);
-      toast({
-        title: "Request Submitted!",
-        description: "We have received your details. Our team will contact you shortly.",
-      });
-      form.reset();
+        setIsSubmitting(false);
+        setShow(false);
+        toast({
+          title: "Request Submitted!",
+          description: "We have received your details. Our team will contact you shortly.",
+        });
+        form.reset();
+      } catch (error) {
+        console.error("Error saving lead:", error);
+        setIsSubmitting(false);
+        toast({
+          title: "Error",
+          description: "Failed to save your request. Please try again.",
+          variant: "destructive"
+        });
+      }
     }, 1500);
   }
 
