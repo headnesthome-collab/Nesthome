@@ -29,16 +29,16 @@ export default function Home() {
       <ProjectSnippets />
       
       {/* Lead Form Preview Section */}
-      <section className="py-16 md:py-24 bg-blue-600 text-white text-center">
+      <section className="py-16 md:py-24 bg-emerald-800 text-white text-center">
         <div className="container px-4 md:px-6">
           <h2 className="text-3xl md:text-4xl font-bold mb-6 font-display">Ready to start your dream project?</h2>
-          <p className="text-blue-100 max-w-2xl mx-auto mb-8 text-lg">
+          <p className="text-emerald-50 max-w-2xl mx-auto mb-8 text-lg">
             Get a free, transparent cost estimate for your home construction today.
           </p>
           <Button 
             size="lg" 
             variant="secondary" 
-            className="text-lg px-10 py-6 h-auto font-bold"
+            className="text-lg px-10 py-6 h-auto font-bold bg-amber-500 hover:bg-amber-600 text-emerald-900"
             onClick={() => setIsLeadFormOpen(true)}
           >
             Start Building

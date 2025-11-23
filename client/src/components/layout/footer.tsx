@@ -4,7 +4,7 @@ import logo from "@assets/2025-08-31 15.57.41_1763665942192.jpg";
 
 export function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-200">
+    <footer className="bg-gray-900 text-gray-200">
       <div className="container px-4 md:px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">

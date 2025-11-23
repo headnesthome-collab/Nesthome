@@ -27,7 +27,7 @@ export function Hero({ onGetEstimate }: HeroProps) {
           transition={{ duration: 0.6 }}
         >
           <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6 font-display">
-            Build your dream home with <span className="text-blue-400">transparency</span> and trust.
+            Build your dream home with <span className="text-amber-400">transparency</span> and trust.
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-200 mb-8 max-w-2xl font-light">
             Share your plot details and get a clear fixed-cost estimate. No hidden charges, verified partners, and timely delivery.
