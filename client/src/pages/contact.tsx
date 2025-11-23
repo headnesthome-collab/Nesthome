@@ -42,7 +42,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900">Phone</h3>
-                    <p className="text-slate-600">+91 98765 43210</p>
+                    <p className="text-slate-600">+91 7470404685</p>
                   </div>
                 </div>
 
@@ -71,7 +71,9 @@ export default function Contact() {
             <div className="bg-green-50 p-6 rounded-xl border border-green-100">
               <h3 className="font-bold text-green-800 mb-2">Quick Chat?</h3>
               <p className="text-green-700 mb-4 text-sm">Get instant answers on WhatsApp.</p>
-              <Button className="bg-green-600 hover:bg-green-700 w-full">Chat on WhatsApp</Button>
+              <a href="https://wa.me/917470404685" target="_blank" rel="noopener noreferrer">
+                <Button className="bg-green-600 hover:bg-green-700 w-full">Chat on WhatsApp</Button>
+              </a>
             </div>
           </div>
 

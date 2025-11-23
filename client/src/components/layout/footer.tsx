@@ -46,10 +46,10 @@ export function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-4">Contact</h4>
             <ul className="space-y-2 text-sm">
-              <li>+91 98765 43210</li>
+              <li>+91 7470404685</li>
               <li>hello@nesthome.in</li>
               <li>
-                <a href="https://wa.me/919876543210" className="inline-flex items-center gap-2 text-green-400 hover:text-green-300">
+                <a href="https://wa.me/917470404685" className="inline-flex items-center gap-2 text-green-400 hover:text-green-300">
                   Chat on WhatsApp
                 </a>
               </li>
