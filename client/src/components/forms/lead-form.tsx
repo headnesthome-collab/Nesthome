@@ -24,6 +24,7 @@ import { toast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { saveLead } from "@/lib/firebase";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100, "Name too long"),
@@ -75,7 +76,7 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
     setIsSubmitting(true);
     
     try {
-      const newLead = {
+      const leadData = {
         name: String(values.name || "N/A"),
         mobile: String(values.mobile || "N/A"),
         city: String(values.city || "N/A"),
@@ -84,16 +85,25 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
         projectType: String(values.projectType || "N/A"),
         startMonth: String(values.startMonth || "N/A"),
         notes: String(values.notes || ""),
-        id: crypto.randomUUID(),
-        submittedAt: new Date().toISOString(),
-        status: "New"
       };
 
-      const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
-      const updatedLeads = [newLead, ...existingLeads];
-      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
-
-      console.log("✅ LEAD SAVED:", newLead);
+      // Try Firebase first, fall back to localStorage
+      try {
+        await saveLead(leadData);
+        console.log("✅ LEAD SAVED TO FIREBASE");
+      } catch (firebaseError) {
+        console.warn("Firebase save failed, using localStorage:", firebaseError);
+        // Fallback to localStorage
+        const newLead = {
+          ...leadData,
+          id: crypto.randomUUID(),
+          submittedAt: new Date().toISOString(),
+          status: "New"
+        };
+        const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
+        const updatedLeads = [newLead, ...existingLeads];
+        localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+      }
       
       setIsSubmitting(false);
       setShow(false);
@@ -101,7 +111,7 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
       
       toast({
         title: "✅ SUBMITTED!",
-        description: "Refresh admin to see your lead!",
+        description: "Your lead has been saved securely!",
       });
     } catch (error) {
       console.error("Submit error:", error);

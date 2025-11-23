@@ -6,9 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { getLeads, deleteLead, updateLeadStatus } from "@/lib/firebase";
 
 interface Lead {
   id: string;
+  firebaseId?: string;
   name: string;
   mobile: string;
   city: string;
@@ -31,50 +33,39 @@ export default function AdminDashboard() {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Load leads from localStorage or memory
+    // Subscribe to Firebase leads
+    let unsubscribe: (() => void) | null = null;
+    
     const loadLeads = () => {
       try {
-        const storedLeads = localStorage.getItem("nesthome_leads");
-        console.log("Stored leads from localStorage:", storedLeads);
-        if (storedLeads) {
-          const parsedLeads = JSON.parse(storedLeads);
-          console.log("Parsed leads:", parsedLeads);
-          setLeads(parsedLeads);
-          inMemoryLeads = parsedLeads;
-        } else if (inMemoryLeads.length > 0) {
-          console.log("Using in-memory leads:", inMemoryLeads);
-          setLeads(inMemoryLeads);
-        }
+        // Try Firebase first
+        unsubscribe = getLeads((firebaseLeads) => {
+          console.log("✅ Leads from Firebase:", firebaseLeads);
+          setLeads(firebaseLeads);
+          inMemoryLeads = firebaseLeads;
+        });
       } catch (error) {
-        console.error("Error loading leads:", error);
-        if (inMemoryLeads.length > 0) {
-          setLeads(inMemoryLeads);
+        console.warn("Firebase not available, falling back to localStorage:", error);
+        // Fallback to localStorage
+        try {
+          const storedLeads = localStorage.getItem("nesthome_leads");
+          if (storedLeads) {
+            const parsedLeads = JSON.parse(storedLeads);
+            setLeads(parsedLeads);
+            inMemoryLeads = parsedLeads;
+          }
+        } catch (e) {
+          console.error("Error loading leads:", e);
         }
       }
     };
 
-    loadLeads();
-
-    // Listen for storage changes (new leads submitted from form)
-    const handleStorageChange = (event: StorageEvent) => {
-      if (event.key === "nesthome_leads") {
-        console.log("Storage changed, reloading leads...");
-        loadLeads();
-      }
-    };
-
-    window.addEventListener("storage", handleStorageChange);
-
-    // Auto-refresh every 500ms to check for new leads when authenticated
-    const refreshInterval = setInterval(() => {
-      if (isAuthenticated) {
-        loadLeads();
-      }
-    }, 500);
+    if (isAuthenticated) {
+      loadLeads();
+    }
 
     return () => {
-      window.removeEventListener("storage", handleStorageChange);
-      clearInterval(refreshInterval);
+      if (unsubscribe) unsubscribe();
     };
   }, [isAuthenticated]);
 
