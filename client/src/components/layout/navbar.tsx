@@ -43,6 +43,11 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
+          <Link href="/investors">
+            <Button variant="outline" size="sm" className="border-[#2d5a4a] text-[#2d5a4a] hover:bg-[#2d5a4a] hover:text-white">
+              For Investors
+            </Button>
+          </Link>
           <Link href="/partner-signup">
             <Button variant="ghost" size="sm">
               Partner with us
@@ -85,6 +90,11 @@ export function Navbar() {
                   <Link href="/partner-signup">
                     <span className="text-lg font-medium text-muted-foreground hover:text-primary cursor-pointer" onClick={() => setIsOpen(false)}>
                       Partner with us
+                    </span>
+                  </Link>
+                  <Link href="/investors">
+                    <span className="text-lg font-medium text-[#2d5a4a] hover:text-primary cursor-pointer" onClick={() => setIsOpen(false)}>
+                      For Investors
                     </span>
                   </Link>
                 </div>
