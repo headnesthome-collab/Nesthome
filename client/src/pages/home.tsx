@@ -29,19 +29,22 @@ export default function Home() {
       <ProjectSnippets />
       
       {/* Lead Form Preview Section */}
-      <section className="py-16 md:py-24 bg-emerald-800 text-white text-center">
-        <div className="container px-4 md:px-6">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 font-display">Ready to start your dream project?</h2>
-          <p className="text-emerald-50 max-w-2xl mx-auto mb-8 text-lg">
-            Get a free, transparent cost estimate for your home construction today.
+      <section className="py-20 md:py-32 bg-gradient-to-r from-[#2d5a4a] to-[#1f3a2c] text-white text-center relative overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#d4af37]/5 rounded-full blur-3xl" />
+        
+        <div className="container px-4 md:px-6 relative z-10">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display">Ready to Build <span className="text-[#d4af37]">Your Dream?</span></h2>
+          <p className="text-slate-100 max-w-2xl mx-auto mb-10 text-lg leading-relaxed font-light">
+            Get a premium, transparent cost estimate for your luxury home construction. No hidden charges, only excellence.
           </p>
           <Button 
             size="lg" 
-            variant="secondary" 
-            className="text-lg px-10 py-6 h-auto font-bold bg-amber-500 hover:bg-amber-600 text-emerald-900"
+            className="text-lg px-12 py-7 h-auto font-bold bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] shadow-2xl shadow-[#d4af37]/40 transition-all duration-300"
             onClick={() => setIsLeadFormOpen(true)}
           >
-            Start Building
+            Start Your Journey
           </Button>
         </div>
       </section>

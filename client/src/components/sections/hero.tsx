@@ -8,42 +8,68 @@ interface HeroProps {
 
 export function Hero({ onGetEstimate }: HeroProps) {
   return (
-    <div className="relative w-full h-[550px] md:h-[700px] overflow-hidden bg-slate-900">
-      {/* Background Image with Overlay */}
+    <div className="relative w-full h-[550px] md:h-[750px] overflow-hidden bg-gradient-to-b from-[#2d5a4a] to-[#1f3a2c]">
+      {/* Background Image with Premium Overlay */}
       <div className="absolute inset-0 w-full h-full">
         <img 
           src={heroImage} 
           alt="Modern Dream Home" 
-          className="w-full h-full object-cover opacity-60"
+          className="w-full h-full object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#2d5a4a] via-[#2d5a4a]/50 to-[#1f3a2c]/20 backdrop-blur-sm" />
+        
+        {/* Animated gradient accent */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl animate-pulse" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container h-full flex flex-col justify-center items-start px-4 md:px-6 text-white max-w-4xl">
+      <div className="relative z-10 container h-full flex flex-col justify-center items-start px-4 md:px-6 text-white max-w-5xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="space-y-8"
         >
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6 font-display">
-            Build your dream home with <span className="text-amber-400">transparency</span> and trust.
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl text-slate-200 mb-8 max-w-2xl font-light">
-            Share your plot details and get a clear fixed-cost estimate. No hidden charges, verified partners, and timely delivery.
+          <div className="space-y-4">
+            <div className="inline-block">
+              <span className="text-[#d4af37] text-sm md:text-base font-semibold tracking-widest uppercase">Welcome to Nesthome</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight leading-tight font-display">
+              Build Your Dream <br className="hidden md:block" />
+              <span className="text-[#d4af37]">Home with Luxury</span> <br className="hidden md:block" />
+              and Transparency
+            </h1>
+          </div>
+
+          <p className="text-base sm:text-lg md:text-xl text-slate-100 max-w-2xl leading-relaxed font-light">
+            Premium home construction with transparent pricing, verified architects, and milestone-based payments. Your dream home deserves nothing less than excellence.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <Button 
-              size="lg" 
-              onClick={onGetEstimate}
-              className="w-full sm:w-auto text-lg px-8 py-6 h-auto bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20"
+          <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              Get My Estimate
-            </Button>
-            <Button size="lg" variant="outline" className="w-full sm:w-auto text-lg px-8 py-6 h-auto bg-white/10 hover:bg-white/20 text-white border-white/20 backdrop-blur-sm">
-              View Our Projects
-            </Button>
+              <Button 
+                size="lg" 
+                onClick={onGetEstimate}
+                className="w-full sm:w-auto text-lg px-10 py-7 h-auto bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-bold shadow-2xl shadow-[#d4af37]/30 transition-all duration-300"
+              >
+                Get Your Estimate
+              </Button>
+            </motion.div>
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="w-full sm:w-auto text-lg px-10 py-7 h-auto bg-white/10 hover:bg-white/20 text-white border-2 border-[#d4af37]/40 hover:border-[#d4af37] backdrop-blur-md transition-all duration-300"
+              >
+                View Our Projects
+              </Button>
+            </motion.div>
           </div>
         </motion.div>
       </div>
