@@ -12,6 +12,7 @@ import HowItWorks from "@/pages/how-it-works";
 import PartnerSignup from "@/pages/partner-signup";
 import About from "@/pages/about";
 import Contact from "@/pages/contact";
+import Investors from "@/pages/investors";
 import AdminDashboard from "@/pages/admin";
 
 function Router() {
@@ -46,6 +47,11 @@ function Router() {
       <Route path="/contact">
         <Layout>
           <Contact />
+        </Layout>
+      </Route>
+      <Route path="/investors">
+        <Layout>
+          <Investors />
         </Layout>
       </Route>
       <Route component={NotFound} />
