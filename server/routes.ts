@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { syncLeadToGoogleSheets, getSpreadsheetUrl, type LeadData } from "./google-sheets";
+import { sendLeadNotification } from "./email-notifications";
 import { z } from "zod";
 
 const leadSchema = z.object({
@@ -48,12 +49,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Sync to Google Sheets
       const sheetsSynced = await syncLeadToGoogleSheets(leadData);
       
-      console.log("✅ Lead received:", leadData.name, "| Google Sheets:", sheetsSynced ? "✅" : "❌");
+      // Send email notification
+      const emailSent = await sendLeadNotification(leadData);
+      
+      console.log("✅ Lead received:", leadData.name, "| Google Sheets:", sheetsSynced ? "✅" : "❌", "| Email:", emailSent ? "✅" : "❌");
       
       res.json({ 
         success: true, 
         leadId: leadData.id,
-        googleSheetsSynced: sheetsSynced
+        googleSheetsSynced: sheetsSynced,
+        emailNotificationSent: emailSent
       });
     } catch (error) {
       console.error("Error saving lead:", error);
