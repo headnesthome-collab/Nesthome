@@ -87,7 +87,20 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
         notes: String(values.notes || ""),
       };
 
-      // Try Firebase with 3 second timeout, fall back to localStorage
+      // Always save to localStorage immediately
+      const newLead = {
+        ...leadData,
+        id: crypto.randomUUID(),
+        submittedAt: new Date().toISOString(),
+        status: "New"
+      };
+      
+      const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
+      const updatedLeads = [newLead, ...existingLeads];
+      localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+      console.log("✅ LEAD SAVED TO LOCALSTORAGE:", updatedLeads);
+      
+      // Also try Firebase in background
       try {
         const firebasePromise = saveLead(leadData);
         const timeoutPromise = new Promise((_, reject) => 
@@ -95,19 +108,9 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
         );
         
         await Promise.race([firebasePromise, timeoutPromise]);
-        console.log("✅ LEAD SAVED TO FIREBASE");
+        console.log("✅ LEAD ALSO SAVED TO FIREBASE");
       } catch (firebaseError) {
-        console.warn("Firebase unavailable, saving locally:", firebaseError);
-        // Fallback to localStorage
-        const newLead = {
-          ...leadData,
-          id: crypto.randomUUID(),
-          submittedAt: new Date().toISOString(),
-          status: "New"
-        };
-        const existingLeads = JSON.parse(localStorage.getItem("nesthome_leads") || "[]");
-        const updatedLeads = [newLead, ...existingLeads];
-        localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
+        console.warn("Firebase sync failed (data saved locally):", firebaseError);
       }
       
       setIsSubmitting(false);
