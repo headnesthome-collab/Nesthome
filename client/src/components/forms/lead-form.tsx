@@ -87,12 +87,17 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
         notes: String(values.notes || ""),
       };
 
-      // Try Firebase first, fall back to localStorage
+      // Try Firebase with 3 second timeout, fall back to localStorage
       try {
-        await saveLead(leadData);
+        const firebasePromise = saveLead(leadData);
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error("Firebase timeout")), 3000)
+        );
+        
+        await Promise.race([firebasePromise, timeoutPromise]);
         console.log("✅ LEAD SAVED TO FIREBASE");
       } catch (firebaseError) {
-        console.warn("Firebase save failed, using localStorage:", firebaseError);
+        console.warn("Firebase unavailable, saving locally:", firebaseError);
         // Fallback to localStorage
         const newLead = {
           ...leadData,
