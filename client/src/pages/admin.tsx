@@ -38,36 +38,43 @@ export default function AdminDashboard() {
     let pollInterval: NodeJS.Timeout | null = null;
     
     const loadLeads = () => {
+      // Always try to load from localStorage first
+      const loadStorageLeads = () => {
+        try {
+          const storedLeads = localStorage.getItem("nesthome_leads");
+          console.log("Loading leads from localStorage:", storedLeads);
+          if (storedLeads) {
+            const parsedLeads = JSON.parse(storedLeads);
+            setLeads(parsedLeads);
+            inMemoryLeads = parsedLeads;
+            console.log("✅ Loaded from localStorage:", parsedLeads.length, "leads");
+          } else {
+            setLeads([]);
+            inMemoryLeads = [];
+          }
+        } catch (e) {
+          console.error("Error loading leads from storage:", e);
+          setLeads([]);
+        }
+      };
+      
+      // Load immediately
+      loadStorageLeads();
+      
+      // Poll localStorage every 2 seconds for new leads
+      pollInterval = setInterval(loadStorageLeads, 2000);
+      
+      // Also try Firebase in background
       try {
-        // Try Firebase first
         unsubscribe = getLeads((firebaseLeads) => {
           console.log("✅ Leads from Firebase:", firebaseLeads);
-          setLeads(firebaseLeads);
-          inMemoryLeads = firebaseLeads;
+          if (firebaseLeads && firebaseLeads.length > 0) {
+            setLeads(firebaseLeads);
+            inMemoryLeads = firebaseLeads;
+          }
         });
       } catch (error) {
-        console.warn("Firebase not available, using localStorage:", error);
-        // Fallback to localStorage - poll for changes
-        const loadStorageLeads = () => {
-          try {
-            const storedLeads = localStorage.getItem("nesthome_leads");
-            console.log("Manual refresh - stored leads:", storedLeads);
-            if (storedLeads) {
-              const parsedLeads = JSON.parse(storedLeads);
-              setLeads(parsedLeads);
-              inMemoryLeads = parsedLeads;
-            } else {
-              setLeads([]);
-              inMemoryLeads = [];
-            }
-          } catch (e) {
-            console.error("Error loading leads from storage:", e);
-          }
-        };
-        
-        loadStorageLeads();
-        // Poll localStorage every 2 seconds for new leads
-        pollInterval = setInterval(loadStorageLeads, 2000);
+        console.warn("Firebase not available, using localStorage only:", error);
       }
     };
 
