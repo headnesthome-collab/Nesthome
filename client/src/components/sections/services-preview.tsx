@@ -15,7 +15,7 @@ export function ServicesPreview() {
               Everything you need to build your home, under one roof.
             </p>
           </div>
-          <Link href="/services">
+          <Link href="/services" asChild>
             <Button variant="outline" className="gap-2 group">
               View All Services 
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -36,7 +36,7 @@ export function ServicesPreview() {
                   <p className="text-slate-600 text-sm leading-relaxed">{service.description}</p>
                 </CardContent>
                 <CardFooter className="px-6 pb-6 pt-0">
-                  <Link href="/services">
+                  <Link href="/services" asChild>
                     <a className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1">
                       Learn more <ArrowRight className="w-3 h-3" />
                     </a>
