@@ -1,13 +1,76 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { syncLeadToGoogleSheets, getSpreadsheetUrl, type LeadData } from "./google-sheets";
+import { z } from "zod";
+
+const leadSchema = z.object({
+  id: z.string().optional(),
+  name: z.string().min(1, "Name is required"),
+  mobile: z.string().min(10, "Valid mobile required"),
+  city: z.string().min(1, "City is required"),
+  plotSize: z.string().min(1, "Plot size required"),
+  budget: z.string().min(1, "Budget required"),
+  projectType: z.string().min(1, "Project type required"),
+  startMonth: z.string().min(1, "Start month required"),
+  notes: z.string().optional(),
+  submittedAt: z.string().optional(),
+  status: z.string().optional()
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // API to save lead and sync to Google Sheets
+  app.post("/api/leads", async (req, res) => {
+    try {
+      console.log("📥 Received lead data:", JSON.stringify(req.body));
+      
+      // Validate incoming data
+      const parsed = leadSchema.safeParse(req.body);
+      if (!parsed.success) {
+        console.error("❌ Validation failed:", parsed.error);
+        return res.status(400).json({ success: false, error: "Invalid lead data", details: parsed.error.errors });
+      }
+      
+      const leadData: LeadData = {
+        id: parsed.data.id || crypto.randomUUID(),
+        name: parsed.data.name,
+        mobile: parsed.data.mobile,
+        city: parsed.data.city,
+        plotSize: parsed.data.plotSize,
+        budget: parsed.data.budget,
+        projectType: parsed.data.projectType,
+        startMonth: parsed.data.startMonth,
+        notes: parsed.data.notes || "",
+        submittedAt: parsed.data.submittedAt || new Date().toISOString(),
+        status: parsed.data.status || "New"
+      };
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+      // Sync to Google Sheets
+      const sheetsSynced = await syncLeadToGoogleSheets(leadData);
+      
+      console.log("✅ Lead received:", leadData.name, "| Google Sheets:", sheetsSynced ? "✅" : "❌");
+      
+      res.json({ 
+        success: true, 
+        leadId: leadData.id,
+        googleSheetsSynced: sheetsSynced
+      });
+    } catch (error) {
+      console.error("Error saving lead:", error);
+      res.status(500).json({ success: false, error: "Failed to save lead" });
+    }
+  });
+
+  // API to get Google Sheets URL
+  app.get("/api/spreadsheet-url", async (req, res) => {
+    try {
+      const url = await getSpreadsheetUrl();
+      res.json({ url });
+    } catch (error) {
+      console.error("Error getting spreadsheet URL:", error);
+      res.status(500).json({ url: null, error: "Failed to get spreadsheet URL" });
+    }
+  });
 
   const httpServer = createServer(app);
 

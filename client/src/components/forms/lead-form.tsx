@@ -100,6 +100,21 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
       localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
       console.log("✅ LEAD SAVED TO LOCALSTORAGE:", updatedLeads);
       
+      // Sync to backend (Google Sheets) - don't wait
+      fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newLead)
+      }).then(res => res.json())
+        .then(data => {
+          if (data.googleSheetsSynced) {
+            console.log("✅ LEAD SYNCED TO GOOGLE SHEETS");
+          } else {
+            console.log("⚠️ Google Sheets sync pending");
+          }
+        })
+        .catch(err => console.warn("Backend sync warning:", err));
+      
       // Also try Firebase in background
       try {
         const firebasePromise = saveLead(leadData);

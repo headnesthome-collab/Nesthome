@@ -57,6 +57,7 @@ waitForPort = 5000
 
 [agent]
 mockupState = "FULLSTACK"
+integrations = ["google-sheet:1.0.0"]
 
 [userenv]
 

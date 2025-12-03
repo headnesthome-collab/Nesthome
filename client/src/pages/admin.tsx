@@ -212,6 +212,20 @@ export default function AdminDashboard() {
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <h1 className="text-3xl font-bold text-slate-900">Lead Dashboard</h1>
           <div className="flex gap-2 flex-wrap">
+             <Button size="sm" variant="secondary" className="bg-green-600 hover:bg-green-700 text-white" onClick={async () => {
+               try {
+                 const res = await fetch("/api/spreadsheet-url");
+                 const data = await res.json();
+                 if (data.url) {
+                   window.open(data.url, "_blank");
+                   toast({ title: "Opening Google Sheets" });
+                 } else {
+                   toast({ title: "Submit a lead first to create the spreadsheet" });
+                 }
+               } catch (e) {
+                 toast({ title: "Could not open Google Sheets" });
+               }
+             }} data-testid="button-view-sheets">📊 View Google Sheets</Button>
              <Button size="sm" onClick={downloadCSV} data-testid="button-download-csv">📥 Download CSV</Button>
              <Button size="sm" onClick={() => {
                 try {
