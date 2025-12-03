@@ -77,6 +77,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // API to sync all leads to Google Sheets (bulk sync)
+  app.post("/api/sync-all-leads", async (req, res) => {
+    try {
+      const leads = req.body.leads as LeadData[];
+      
+      if (!leads || !Array.isArray(leads)) {
+        return res.status(400).json({ success: false, error: "No leads provided" });
+      }
+
+      console.log(`📤 Syncing ${leads.length} leads to Google Sheets...`);
+      
+      let synced = 0;
+      let failed = 0;
+
+      for (const lead of leads) {
+        const success = await syncLeadToGoogleSheets(lead);
+        if (success) {
+          synced++;
+        } else {
+          failed++;
+        }
+      }
+
+      console.log(`✅ Bulk sync complete: ${synced} synced, ${failed} failed`);
+      
+      res.json({ 
+        success: true, 
+        synced, 
+        failed,
+        total: leads.length
+      });
+    } catch (error) {
+      console.error("Error in bulk sync:", error);
+      res.status(500).json({ success: false, error: "Failed to sync leads" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

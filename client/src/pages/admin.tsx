@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Trash2 } from "lucide-react";
+import { Trash2, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getLeads, deleteLead, updateLeadStatus } from "@/lib/firebase";
 
@@ -30,7 +30,40 @@ export default function AdminDashboard() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState("");
+  const [isSyncing, setIsSyncing] = useState(false);
   const { toast } = useToast();
+
+  const syncAllToGoogleSheets = async () => {
+    if (leads.length === 0) {
+      toast({ title: "No leads to sync" });
+      return;
+    }
+
+    setIsSyncing(true);
+    try {
+      const response = await fetch("/api/sync-all-leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ leads })
+      });
+
+      const result = await response.json();
+      
+      if (result.success) {
+        toast({ 
+          title: "Sync Complete!", 
+          description: `${result.synced} of ${result.total} leads synced to Google Sheets` 
+        });
+      } else {
+        toast({ title: "Sync Failed", variant: "destructive" });
+      }
+    } catch (error) {
+      console.error("Sync error:", error);
+      toast({ title: "Sync Failed", description: "Could not connect to server", variant: "destructive" });
+    } finally {
+      setIsSyncing(false);
+    }
+  };
 
   useEffect(() => {
     // Subscribe to Firebase leads
@@ -226,6 +259,23 @@ export default function AdminDashboard() {
                  toast({ title: "Could not open Google Sheets" });
                }
              }} data-testid="button-view-sheets">📊 View Google Sheets</Button>
+             <Button 
+               size="sm" 
+               variant="secondary" 
+               className="bg-blue-600 hover:bg-blue-700 text-white"
+               onClick={syncAllToGoogleSheets}
+               disabled={isSyncing}
+               data-testid="button-sync-sheets"
+             >
+               {isSyncing ? (
+                 <>
+                   <RefreshCw className="w-4 h-4 mr-1 animate-spin" />
+                   Syncing...
+                 </>
+               ) : (
+                 "🔄 Sync All to Sheets"
+               )}
+             </Button>
              <Button size="sm" onClick={downloadCSV} data-testid="button-download-csv">📥 Download CSV</Button>
              <Button size="sm" onClick={() => {
                 try {
