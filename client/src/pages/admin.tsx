@@ -35,6 +35,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     // Subscribe to Firebase leads
     let unsubscribe: (() => void) | null = null;
+    let pollInterval: NodeJS.Timeout | null = null;
     
     const loadLeads = () => {
       try {
@@ -45,18 +46,28 @@ export default function AdminDashboard() {
           inMemoryLeads = firebaseLeads;
         });
       } catch (error) {
-        console.warn("Firebase not available, falling back to localStorage:", error);
-        // Fallback to localStorage
-        try {
-          const storedLeads = localStorage.getItem("nesthome_leads");
-          if (storedLeads) {
-            const parsedLeads = JSON.parse(storedLeads);
-            setLeads(parsedLeads);
-            inMemoryLeads = parsedLeads;
+        console.warn("Firebase not available, using localStorage:", error);
+        // Fallback to localStorage - poll for changes
+        const loadStorageLeads = () => {
+          try {
+            const storedLeads = localStorage.getItem("nesthome_leads");
+            console.log("Manual refresh - stored leads:", storedLeads);
+            if (storedLeads) {
+              const parsedLeads = JSON.parse(storedLeads);
+              setLeads(parsedLeads);
+              inMemoryLeads = parsedLeads;
+            } else {
+              setLeads([]);
+              inMemoryLeads = [];
+            }
+          } catch (e) {
+            console.error("Error loading leads from storage:", e);
           }
-        } catch (e) {
-          console.error("Error loading leads:", e);
-        }
+        };
+        
+        loadStorageLeads();
+        // Poll localStorage every 2 seconds for new leads
+        pollInterval = setInterval(loadStorageLeads, 2000);
       }
     };
 
@@ -66,6 +77,7 @@ export default function AdminDashboard() {
 
     return () => {
       if (unsubscribe) unsubscribe();
+      if (pollInterval) clearInterval(pollInterval);
     };
   }, [isAuthenticated]);
 
