@@ -30,6 +30,11 @@ export function Footer() {
                   <span className="text-slate-300 hover:text-[#d4af37] transition-colors cursor-pointer duration-300">Partner Login</span>
                 </Link>
               </li>
+              <li>
+                <Link href="/admin">
+                  <span className="text-slate-400 hover:text-[#d4af37] transition-colors cursor-pointer duration-300 text-xs">Admin Access</span>
+                </Link>
+              </li>
             </ul>
           </div>
 
