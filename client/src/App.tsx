@@ -13,6 +13,7 @@ import PartnerSignup from "@/pages/partner-signup";
 import About from "@/pages/about";
 import Contact from "@/pages/contact";
 import AdminDashboard from "@/pages/admin";
+import CalculatorPage from "@/pages/calculator";
 
 function Router() {
   return (
@@ -48,6 +49,7 @@ function Router() {
           <Contact />
         </Layout>
       </Route>
+      <Route path="/calculator" component={CalculatorPage} />
       <Route component={NotFound} />
     </Switch>
   );

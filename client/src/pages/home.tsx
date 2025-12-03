@@ -6,12 +6,24 @@ import { WhyChooseUs } from "@/components/sections/why-choose-us";
 import { ProjectSnippets } from "@/components/sections/project-snippets";
 import { CityAvailability } from "@/components/sections/city-availability";
 import { LeadForm } from "@/components/forms/lead-form";
+import { CostCalculator } from "@/components/calculator/cost-calculator";
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/seo";
 
 export default function Home() {
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
+  const [, setLocation] = useLocation();
+
+  const handleCalculatorQuote = (data: { plotSize: string; floors: string; quality: string; estimate: string }) => {
+    const params = new URLSearchParams({
+      plotSize: data.plotSize,
+      source: "calculator",
+      estimate: data.estimate
+    });
+    setLocation(`/contact?${params.toString()}`);
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -22,6 +34,22 @@ export default function Home() {
         canonical="https://yourdomain.com/"
       />
       <Hero onGetEstimate={() => setIsLeadFormOpen(true)} />
+      
+      {/* Cost Calculator Section */}
+      <section className="py-16 md:py-24 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-[#2d5a4a] mb-4">
+              Calculate Your Home Cost
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Get an instant estimate for your dream home in just 30 seconds
+            </p>
+          </div>
+          <CostCalculator onGetQuote={handleCalculatorQuote} />
+        </div>
+      </section>
+
       <ValuePillars />
       <ProcessSteps />
       <ServicesPreview />

@@ -18,6 +18,7 @@ import {
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
+  { label: "Cost Calculator", href: "/calculator" },
   { label: "Services", href: "/services" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "About Us", href: "/about" },
