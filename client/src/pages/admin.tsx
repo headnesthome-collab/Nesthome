@@ -66,13 +66,16 @@ export default function AdminDashboard() {
       
       // Also try Firebase in background
       try {
-        unsubscribe = getLeads((firebaseLeads) => {
+        const unsub = getLeads((firebaseLeads) => {
           console.log("✅ Leads from Firebase:", firebaseLeads);
           if (firebaseLeads && firebaseLeads.length > 0) {
             setLeads(firebaseLeads);
             inMemoryLeads = firebaseLeads;
           }
         });
+        if (unsub) {
+          unsubscribe = unsub;
+        }
       } catch (error) {
         console.warn("Firebase not available, using localStorage only:", error);
       }

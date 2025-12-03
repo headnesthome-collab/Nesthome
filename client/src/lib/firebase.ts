@@ -46,7 +46,7 @@ export interface Lead {
 }
 
 // Save lead to Firebase
-export const saveLead = async (leadData: Omit<Lead, 'id' | 'submittedAt'>): Promise<string> => {
+export const saveLead = async (leadData: Omit<Lead, 'id' | 'submittedAt' | 'status'>): Promise<string> => {
   try {
     if (!database) throw new Error("Firebase not initialized");
     
@@ -61,7 +61,11 @@ export const saveLead = async (leadData: Omit<Lead, 'id' | 'submittedAt'>): Prom
     console.log("✅ Lead saved to Firebase:", result.key);
     
     // Also sync to Google Sheets if available
-    syncToGoogleSheets(newLead);
+    const fullLead: Lead = {
+      id: result.key || crypto.randomUUID(),
+      ...newLead
+    };
+    syncToGoogleSheets(fullLead);
     
     return result.key || "";
   } catch (error) {
