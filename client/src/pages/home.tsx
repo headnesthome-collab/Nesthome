@@ -8,21 +8,21 @@ import { CityAvailability } from "@/components/sections/city-availability";
 import { LeadForm } from "@/components/forms/lead-form";
 import { CostCalculator } from "@/components/calculator/cost-calculator";
 import { useState } from "react";
-import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/seo";
 
 export default function Home() {
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
-  const [, setLocation] = useLocation();
+  const [calculatorData, setCalculatorData] = useState<{ plotSize?: string; notes?: string; budget?: string } | undefined>();
 
   const handleCalculatorQuote = (data: { plotSize: string; floors: string; quality: string; estimate: string }) => {
-    const params = new URLSearchParams({
+    // Pre-fill the lead form with calculator data
+    setCalculatorData({
       plotSize: data.plotSize,
-      source: "calculator",
-      estimate: data.estimate
+      notes: `Estimate from calculator: ${data.estimate} | ${data.floors} | ${data.quality} quality`,
+      budget: data.estimate.includes("Cr") ? "1Cr+" : data.estimate.includes("50") ? "50L - 1Cr" : "30L - 50L"
     });
-    setLocation(`/contact?${params.toString()}`);
+    setIsLeadFormOpen(true);
   };
 
   return (
@@ -79,7 +79,7 @@ export default function Home() {
 
       <CityAvailability />
 
-      <LeadForm open={isLeadFormOpen} onOpenChange={setIsLeadFormOpen} />
+      <LeadForm open={isLeadFormOpen} onOpenChange={setIsLeadFormOpen} initialValues={calculatorData} />
     </div>
   );
 }

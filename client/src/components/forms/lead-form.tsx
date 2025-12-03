@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { saveLead } from "@/lib/firebase";
@@ -45,9 +45,14 @@ interface LeadFormProps {
   trigger?: React.ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  initialValues?: {
+    plotSize?: string;
+    notes?: string;
+    budget?: string;
+  };
 }
 
-export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
+export function LeadForm({ trigger, open, onOpenChange, initialValues }: LeadFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -62,14 +67,23 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
       name: "",
       mobile: "",
       city: "",
-      plotSize: "",
-      budget: "",
+      plotSize: initialValues?.plotSize || "",
+      budget: initialValues?.budget || "",
       projectType: "New Build",
       startMonth: "",
-      notes: "",
+      notes: initialValues?.notes || "",
       consent: false,
     },
   });
+
+  // Update form when initialValues change (e.g., from calculator)
+  useEffect(() => {
+    if (initialValues && show) {
+      if (initialValues.plotSize) form.setValue("plotSize", initialValues.plotSize);
+      if (initialValues.notes) form.setValue("notes", initialValues.notes);
+      if (initialValues.budget) form.setValue("budget", initialValues.budget);
+    }
+  }, [initialValues, show, form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     console.log("FORM SUBMIT TRIGGERED");
