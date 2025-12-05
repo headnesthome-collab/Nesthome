@@ -48,7 +48,7 @@ export function Navbar() {
               Partner with us
             </Button>
           </Link>
-          <Button size="sm" onClick={() => setIsLeadFormOpen(true)}>Get My Estimate</Button>
+          <Button size="sm" onClick={() => setIsLeadFormOpen(true)}>Let's Build</Button>
         </div>
 
         {/* Mobile Nav */}
@@ -95,7 +95,7 @@ export function Navbar() {
                     setIsLeadFormOpen(true);
                   }}
                 >
-                  Get My Estimate
+                  Let's Build
                 </Button>
               </div>
             </SheetContent>

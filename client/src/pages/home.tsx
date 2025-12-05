@@ -1,8 +1,11 @@
 import { Hero } from "@/components/sections/hero";
+import { TrustBadges } from "@/components/sections/trust-badges";
 import { ValuePillars } from "@/components/sections/value-pillars";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { ServicesPreview } from "@/components/sections/services-preview";
 import { WhyChooseUs } from "@/components/sections/why-choose-us";
+import { ComparisonTable } from "@/components/sections/comparison-table";
+import { ConstructionPackages } from "@/components/sections/construction-packages";
 import { ProjectSnippets } from "@/components/sections/project-snippets";
 import { CityAvailability } from "@/components/sections/city-availability";
 import { LeadForm } from "@/components/forms/lead-form";
@@ -35,6 +38,9 @@ export default function Home() {
       />
       <Hero onGetEstimate={() => setIsLeadFormOpen(true)} />
       
+      {/* Trust Badges */}
+      <TrustBadges />
+      
       {/* Cost Calculator Section */}
       <section className="py-16 md:py-24 bg-gray-50">
         <div className="container mx-auto px-4">
@@ -54,6 +60,13 @@ export default function Home() {
       <ProcessSteps />
       <ServicesPreview />
       <WhyChooseUs />
+      
+      {/* Comparison Table */}
+      <ComparisonTable />
+      
+      {/* Construction Packages */}
+      <ConstructionPackages onGetQuote={() => setIsLeadFormOpen(true)} />
+      
       <ProjectSnippets />
       
       {/* Lead Form Preview Section */}

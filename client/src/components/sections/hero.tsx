@@ -55,7 +55,7 @@ export function Hero({ onGetEstimate }: HeroProps) {
                 onClick={onGetEstimate}
                 className="w-full sm:w-auto text-lg px-10 py-7 h-auto bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-bold shadow-2xl shadow-[#d4af37]/30 transition-all duration-300"
               >
-                Get Your Estimate
+                Let's Build
               </Button>
             </motion.div>
             <motion.div
