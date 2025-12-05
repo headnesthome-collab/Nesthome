@@ -110,8 +110,12 @@ export function Footer() {
               © {new Date().getFullYear()} Nesthome. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm text-slate-400">
-              <span className="hover:text-[#d4af37] cursor-pointer transition-colors">Privacy Policy</span>
-              <span className="hover:text-[#d4af37] cursor-pointer transition-colors">Terms of Service</span>
+              <Link href="/contact">
+                <span className="hover:text-[#d4af37] cursor-pointer transition-colors">Contact Us</span>
+              </Link>
+              <Link href="/partner-signup">
+                <span className="hover:text-[#d4af37] cursor-pointer transition-colors">Partner Login</span>
+              </Link>
               <Link href="/admin">
                 <span className="hover:text-[#d4af37] cursor-pointer transition-colors text-xs">Admin</span>
               </Link>
