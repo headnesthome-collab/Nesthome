@@ -71,11 +71,13 @@ export function ConstructionPackages({ onGetQuote }: ConstructionPackagesProps) 
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-[#2d5a4a] mb-4">
-            Construction Packages
+          <span className="text-[#d4af37] font-semibold text-sm uppercase tracking-widest">Choose Your Package</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-[#2d5a4a] mt-3 mb-5">
+            Premium Materials, Premium Home
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Choose from our carefully curated packages featuring premium brands
+          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+            Every package includes <span className="text-[#2d5a4a] font-semibold">only trusted brands</span> — 
+            the same quality you'd choose yourself, guaranteed.
           </p>
         </motion.div>
 
@@ -125,14 +127,15 @@ export function ConstructionPackages({ onGetQuote }: ConstructionPackagesProps) 
 
                 <Button
                   onClick={onGetQuote}
-                  className={`w-full py-6 font-semibold ${
+                  className={`w-full py-6 font-semibold group ${
                     pkg.popular
                       ? "bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a]"
                       : "bg-[#2d5a4a] hover:bg-[#1f3a2c] text-white"
                   }`}
                   data-testid={`quote-button-${pkg.id}`}
                 >
-                  Get Quote
+                  Get Free Quote
+                  <span className="ml-2 group-hover:translate-x-1 transition-transform inline-block">→</span>
                 </Button>
               </div>
             </motion.div>

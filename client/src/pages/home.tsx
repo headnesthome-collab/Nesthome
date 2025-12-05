@@ -42,14 +42,15 @@ export default function Home() {
       <TrustBadges />
       
       {/* Cost Calculator Section */}
-      <section className="py-16 md:py-24 bg-gray-50">
+      <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-[#2d5a4a] mb-4">
-              Calculate Your Home Cost
+            <span className="text-[#d4af37] font-semibold text-sm uppercase tracking-widest">Free Instant Estimate</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-[#2d5a4a] mt-3 mb-5">
+              Know Your Home Cost in 30 Seconds
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Get an instant estimate for your dream home in just 30 seconds
+            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+              No more guessing games. Get a <span className="text-[#2d5a4a] font-semibold">realistic estimate</span> based on current Indore rates.
             </p>
           </div>
           <CostCalculator onGetQuote={handleCalculatorQuote} />
@@ -69,24 +70,46 @@ export default function Home() {
       
       <ProjectSnippets />
       
-      {/* Lead Form Preview Section */}
+      {/* Lead Form Preview Section - Urgency CTA */}
       <section className="py-20 md:py-32 bg-gradient-to-r from-[#2d5a4a] to-[#1f3a2c] text-white text-center relative overflow-hidden">
-        {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#d4af37]/5 rounded-full blur-3xl" />
         
-        <div className="container px-4 md:px-6 relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display">Ready to Build <span className="text-[#d4af37]">Your Dream?</span></h2>
-          <p className="text-slate-100 max-w-2xl mx-auto mb-10 text-lg leading-relaxed font-light">
-            Get a premium, transparent cost estimate for your luxury home construction. No hidden charges, only excellence.
+        <div className="container px-4 md:px-6 relative z-10 max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
+            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+            <span className="text-white/90 text-sm">Limited Slots Available This Month</span>
+          </div>
+          
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-display leading-tight">
+            Your Family's <span className="text-[#d4af37]">Dream Home</span><br className="hidden md:block" /> Is Just One Call Away
+          </h2>
+          <p className="text-white/90 max-w-2xl mx-auto mb-8 text-lg md:text-xl leading-relaxed">
+            Every day you wait is another day of uncertainty. Take the first step towards a home built with 
+            <span className="text-[#d4af37] font-semibold"> transparency, quality, and peace of mind.</span>
           </p>
-          <Button 
-            size="lg" 
-            className="text-lg px-12 py-7 h-auto font-bold bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] shadow-2xl shadow-[#d4af37]/40 transition-all duration-300"
-            onClick={() => setIsLeadFormOpen(true)}
-          >
-            Start Your Journey
-          </Button>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+            <Button 
+              size="lg" 
+              className="text-lg px-12 py-7 h-auto font-bold bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] shadow-2xl shadow-[#d4af37]/40 transition-all duration-300 group"
+              onClick={() => setIsLeadFormOpen(true)}
+            >
+              Get Free Consultation
+              <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+            </Button>
+            <a 
+              href="tel:+917470404685"
+              className="flex items-center gap-2 text-white/90 hover:text-white transition-colors"
+            >
+              <span className="text-sm">Or call us:</span>
+              <span className="font-semibold text-[#d4af37]">+91 7470404685</span>
+            </a>
+          </div>
+          
+          <p className="text-white/60 text-sm">
+            ✓ No obligation &nbsp;&nbsp; ✓ 100% confidential &nbsp;&nbsp; ✓ Response within 24 hours
+          </p>
         </div>
       </section>
 
