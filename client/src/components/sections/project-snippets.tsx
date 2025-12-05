@@ -1,9 +1,9 @@
 import { PROJECT_SNIPPETS } from "@/lib/constants";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import image1 from "@assets/generated_images/modern_finished_home_exterior_for_hero_section.png";
-import image2 from "@assets/generated_images/completed_villa_exterior_for_portfolio.png";
-import image3 from "@assets/generated_images/modern_living_room_interior_for_project_snippet.png";
+import image1 from "@assets/generated_images/completed_indian_bungalow.png";
+import image2 from "@assets/generated_images/modern_indian_villa_exterior.png";
+import image3 from "@assets/generated_images/elegant_duplex_home.png";
 
 // Map IDs to imported images
 const imageMap: Record<number, string> = {

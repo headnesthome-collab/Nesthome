@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import heroImage from "@assets/generated_images/modern_finished_home_exterior_for_hero_section.png";
+import heroImage from "@assets/generated_images/premium_luxury_home_exterior.png";
 
 interface HeroProps {
   onGetEstimate: () => void;

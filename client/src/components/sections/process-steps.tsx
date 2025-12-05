@@ -1,6 +1,6 @@
 import { PROCESS_STEPS } from "@/lib/constants";
 import { motion } from "framer-motion";
-import processImage from "@assets/generated_images/home_under_construction_cleanly_for_process_section.png";
+import processImage from "@assets/generated_images/home_under_construction.png";
 
 export function ProcessSteps() {
   return (
@@ -50,11 +50,11 @@ export function ProcessSteps() {
                 alt="Construction Process" 
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/20 to-transparent mix-blend-overlay" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#2d5a4a]/20 to-transparent mix-blend-overlay" />
             </div>
             {/* Decorative element */}
-            <div className="absolute -bottom-6 -right-6 w-16 h-16 md:w-24 md:h-24 bg-blue-100 rounded-full -z-10" />
-            <div className="absolute -top-6 -left-6 w-24 h-24 md:w-32 md:h-32 border-2 border-blue-200 rounded-full -z-10" />
+            <div className="absolute -bottom-6 -right-6 w-16 h-16 md:w-24 md:h-24 bg-[#2d5a4a]/10 rounded-full -z-10" />
+            <div className="absolute -top-6 -left-6 w-24 h-24 md:w-32 md:h-32 border-2 border-[#d4af37]/30 rounded-full -z-10" />
           </motion.div>
         </div>
       </div>
