@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { NAV_LINKS } from "@/lib/constants";
-import { Menu } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import logo from "@assets/2025-08-31 15.57.41_1763665942192.jpg";
@@ -14,26 +14,29 @@ export function Navbar() {
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between px-4 md:px-6">
-        <div className="flex items-center gap-2">
+    <nav className="sticky top-0 z-50 w-full bg-white shadow-sm">
+      <div className="container flex h-18 items-center justify-between px-4 md:px-6 py-3">
+        <div className="flex items-center gap-3">
           <Link href="/">
-            <span className="flex items-center gap-2 font-display text-xl font-bold tracking-tighter text-primary cursor-pointer">
-              <img src={logo} alt="Nesthome Logo" className="h-10 md:h-12 w-auto object-contain" />
+            <span className="flex items-center gap-3 cursor-pointer">
+              <img src={logo} alt="Nesthome Logo" className="h-11 md:h-13 w-auto object-contain rounded-lg" />
+              <div className="hidden sm:block">
+                <h1 className="font-display text-xl font-bold text-[#2d5a4a] leading-tight">Nesthome</h1>
+                <p className="text-xs text-[#d4af37] font-medium">Build Your Dream</p>
+              </div>
             </span>
           </Link>
         </div>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-8">
           {NAV_LINKS.map((link) => (
             <Link key={link.href} href={link.href}>
               <span
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary cursor-pointer",
+                  "text-sm font-medium transition-all duration-300 cursor-pointer relative py-2",
                   location === link.href
-                    ? "text-primary"
-                    : "text-muted-foreground"
+                    ? "text-[#2d5a4a] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#d4af37]"
+                    : "text-gray-600 hover:text-[#2d5a4a]"
                 )}
               >
                 {link.label}
@@ -42,39 +45,62 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
-          <Link href="/partner-signup" asChild>
-            <Button variant="ghost" size="sm">
-              Partner with us
-            </Button>
+        <div className="hidden md:flex items-center gap-3">
+          <a 
+            href="tel:+917470404685" 
+            className="flex items-center gap-2 text-sm text-gray-600 hover:text-[#2d5a4a] transition-colors"
+          >
+            <Phone className="w-4 h-4 text-[#d4af37]" />
+            <span className="hidden lg:inline">+91 7470404685</span>
+          </a>
+          <div className="h-6 w-px bg-gray-200 mx-2" />
+          <Link href="/partner-signup">
+            <span className="text-sm font-medium text-gray-600 hover:text-[#2d5a4a] transition-colors cursor-pointer">
+              Partner
+            </span>
           </Link>
-          <Button size="sm" onClick={() => setIsLeadFormOpen(true)}>Let's Build</Button>
+          <Button 
+            size="sm" 
+            onClick={() => setIsLeadFormOpen(true)}
+            className="bg-[#2d5a4a] hover:bg-[#1f3a2c] text-white px-6"
+          >
+            Let's Build
+          </Button>
         </div>
 
-        {/* Mobile Nav */}
-        <div className="md:hidden">
+        <div className="md:hidden flex items-center gap-2">
+          <Button 
+            size="sm" 
+            onClick={() => setIsLeadFormOpen(true)}
+            className="bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-semibold text-xs px-4"
+          >
+            Let's Build
+          </Button>
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="text-[#2d5a4a]">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
-              <div className="flex flex-col gap-6 pt-10">
-                <Link href="/">
-                  <span className="flex items-center gap-2 font-display text-xl font-bold text-primary cursor-pointer" onClick={() => setIsOpen(false)}>
-                    <img src={logo} alt="Nesthome Logo" className="h-10 w-auto object-contain" />
-                  </span>
-                </Link>
-                <div className="flex flex-col gap-4">
+            <SheetContent side="right" className="bg-[#2d5a4a] text-white border-none w-[300px]">
+              <div className="flex flex-col h-full pt-8">
+                <div className="flex items-center gap-3 mb-10">
+                  <img src={logo} alt="Nesthome Logo" className="h-12 w-auto object-contain rounded-lg" />
+                  <div>
+                    <h2 className="font-display text-xl font-bold text-white">Nesthome</h2>
+                    <p className="text-xs text-[#d4af37]">Build Your Dream</p>
+                  </div>
+                </div>
+                
+                <div className="flex flex-col gap-1">
                   {NAV_LINKS.map((link) => (
                     <Link key={link.href} href={link.href}>
                       <span
                         className={cn(
-                          "text-lg font-medium transition-colors hover:text-primary cursor-pointer",
+                          "block py-3 px-4 text-lg font-medium transition-colors rounded-lg cursor-pointer",
                           location === link.href
-                            ? "text-primary"
-                            : "text-muted-foreground"
+                            ? "bg-white/10 text-[#d4af37]"
+                            : "text-white/90 hover:bg-white/5 hover:text-white"
                         )}
                         onClick={() => setIsOpen(false)}
                       >
@@ -82,21 +108,36 @@ export function Navbar() {
                       </span>
                     </Link>
                   ))}
-                  <Link href="/partner-signup" asChild>
-                    <span className="text-lg font-medium text-muted-foreground hover:text-primary cursor-pointer" onClick={() => setIsOpen(false)}>
+                  <Link href="/partner-signup">
+                    <span 
+                      className="block py-3 px-4 text-lg font-medium text-white/90 hover:bg-white/5 hover:text-white rounded-lg cursor-pointer"
+                      onClick={() => setIsOpen(false)}
+                    >
                       Partner with us
                     </span>
                   </Link>
                 </div>
-                <Button 
-                  className="mt-4" 
-                  onClick={() => {
-                    setIsOpen(false);
-                    setIsLeadFormOpen(true);
-                  }}
-                >
-                  Let's Build
-                </Button>
+
+                <div className="mt-auto pb-8">
+                  <div className="border-t border-white/20 pt-6 mb-6">
+                    <a 
+                      href="tel:+917470404685" 
+                      className="flex items-center gap-3 text-white/90 hover:text-white transition-colors mb-3"
+                    >
+                      <Phone className="w-5 h-5 text-[#d4af37]" />
+                      <span>+91 7470404685</span>
+                    </a>
+                  </div>
+                  <Button 
+                    className="w-full bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-semibold py-6"
+                    onClick={() => {
+                      setIsOpen(false);
+                      setIsLeadFormOpen(true);
+                    }}
+                  >
+                    Let's Build
+                  </Button>
+                </div>
               </div>
             </SheetContent>
           </Sheet>
