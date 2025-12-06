@@ -36,7 +36,7 @@ const comparisons = [
   },
   {
     feature: "Quality Inspections",
-    nesthome: "300+ quality checkpoints by experts",
+    nesthome: "Multi-stage quality checks by experts",
     traditional: "Self-inspection or none",
     nesthomeHas: true,
     traditionalHas: false,

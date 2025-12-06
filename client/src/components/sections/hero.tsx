@@ -62,7 +62,7 @@ export function Hero({ onGetEstimate }: HeroProps) {
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle className="w-5 h-5 text-[#d4af37]" />
-              <span>300+ Quality Checks</span>
+              <span>Quality Assured</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5 text-[#d4af37]" />

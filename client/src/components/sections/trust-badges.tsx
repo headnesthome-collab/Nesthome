@@ -20,7 +20,7 @@ const badges = [
     icon: BadgeCheck,
     title: "Quality Assured",
     description: "Multi-Stage Inspections",
-    stat: "300+",
+    stat: "✓",
     statLabel: "Quality Checks",
   },
   {
