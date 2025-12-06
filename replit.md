@@ -28,13 +28,17 @@ Preferred communication style: Simple, everyday language.
 - Premium, trust-focused visual language
 
 **Key Pages:**
-- Home: Hero section, value pillars, process steps, services preview, project snippets
+- Home: Hero section with lead form, value pillars, process steps, services preview, project snippets
 - Services: Detailed service offerings with cards
 - How It Works: Step-by-step construction process explanation
 - About: Company mission, vision, and why they exist
 - Contact: Contact form and business information
 - Partner Signup: Form for contractors/architects to join network
 - Admin Dashboard: Lead management interface (password-protected)
+
+**Global Components:**
+- WhatsApp Floating Button: Fixed bottom-right, links to +91 7470404685, green WhatsApp branding
+- Hero Lead Form: Embedded in hero section for quick lead capture (Name, Mobile, City, Plot Size)
 
 **State Management Pattern:**
 - Server state managed via TanStack Query with custom query client configuration
