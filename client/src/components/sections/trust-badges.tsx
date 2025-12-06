@@ -26,9 +26,9 @@ const badges = [
   {
     icon: Clock,
     title: "On-Time",
-    description: "Guaranteed Delivery",
+    description: "Assured Delivery",
     stat: "100%",
-    statLabel: "Commitment",
+    statLabel: "On-Time Focus",
   },
 ];
 

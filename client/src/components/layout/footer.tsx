@@ -92,11 +92,11 @@ export function Footer() {
             <h4 className="font-semibold text-[#d4af37] mb-6 text-sm uppercase tracking-widest">Our Services</h4>
             <ul className="space-y-3 text-sm text-white/70">
               {[
-                "Complete Home Construction",
-                "Architecture & Design",
-                "Interior Finishing",
-                "Project Management",
-                "Quality Assurance",
+                "Home Planning & Design",
+                "Construction Support",
+                "Progress Tracking",
+                "Payment Structuring",
+                "Quality Oversight",
               ].map((service) => (
                 <motion.li 
                   key={service}
