@@ -5,7 +5,7 @@ import { NAV_LINKS } from "@/lib/constants";
 import { Menu, Phone, X } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import logo from "@assets/2025-08-31 15.57.41_1763665942192.jpg";
+import logo from "@assets/2025-12-06_15.09.24_1765015104415.jpg";
 import { LeadForm } from "@/components/forms/lead-form";
 
 export function Navbar() {
@@ -18,12 +18,8 @@ export function Navbar() {
       <div className="container flex h-18 items-center justify-between px-4 md:px-6 py-3">
         <div className="flex items-center gap-3">
           <Link href="/">
-            <span className="flex items-center gap-3 cursor-pointer">
-              <img src={logo} alt="Nesthome Logo" className="h-11 md:h-13 w-auto object-contain rounded-lg" />
-              <div className="hidden sm:block">
-                <h1 className="font-display text-xl font-bold text-[#2d5a4a] leading-tight">Nesthome</h1>
-                <p className="text-xs text-[#d4af37] font-medium">Build Your Dream</p>
-              </div>
+            <span className="flex items-center cursor-pointer">
+              <img src={logo} alt="Nesthome Logo" className="h-14 md:h-16 w-auto object-contain" />
             </span>
           </Link>
         </div>
@@ -84,12 +80,8 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="bg-[#2d5a4a] text-white border-none w-[300px]">
               <div className="flex flex-col h-full pt-8">
-                <div className="flex items-center gap-3 mb-10">
-                  <img src={logo} alt="Nesthome Logo" className="h-12 w-auto object-contain rounded-lg" />
-                  <div>
-                    <h2 className="font-display text-xl font-bold text-white">Nesthome</h2>
-                    <p className="text-xs text-[#d4af37]">Build Your Dream</p>
-                  </div>
+                <div className="flex items-center mb-10">
+                  <img src={logo} alt="Nesthome Logo" className="h-16 w-auto object-contain bg-white rounded-lg p-2" />
                 </div>
                 
                 <div className="flex flex-col gap-1">

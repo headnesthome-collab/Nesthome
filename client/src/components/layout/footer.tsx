@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { NAV_LINKS } from "@/lib/constants";
 import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import logo from "@assets/2025-08-31 15.57.41_1763665942192.jpg";
+import logo from "@assets/2025-12-06_15.09.24_1765015104415.jpg";
 
 const containerVariants = {
   initial: {},
@@ -37,12 +37,8 @@ export function Footer() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10"
         >
           <motion.div variants={itemVariants} className="space-y-6">
-            <div className="flex items-center gap-3">
-              <img src={logo} alt="Nesthome Logo" className="h-14 w-auto object-contain rounded-xl shadow-lg" />
-              <div>
-                <h3 className="font-display text-xl font-bold text-white">Nesthome</h3>
-                <p className="text-xs text-[#d4af37] font-medium">Build Your Dream</p>
-              </div>
+            <div className="flex items-center">
+              <img src={logo} alt="Nesthome Logo" className="h-16 w-auto object-contain bg-white rounded-xl p-2 shadow-lg" />
             </div>
             <p className="text-sm text-white/70 leading-relaxed">
               Premium home construction with transparency, verified partners, and fixed pricing. Building dreams in Indore.
