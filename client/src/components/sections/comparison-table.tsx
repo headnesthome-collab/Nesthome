@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, X, AlertTriangle } from "lucide-react";
+import { Check, X, AlertTriangle, ShieldCheck } from "lucide-react";
 
 const comparisons = [
   {
@@ -68,16 +68,36 @@ const comparisons = [
   },
 ];
 
+const containerVariants = {
+  initial: {},
+  animate: {
+    transition: {
+      staggerChildren: 0.05,
+    },
+  },
+};
+
+const rowVariants = {
+  initial: { opacity: 0, x: -20 },
+  animate: { 
+    opacity: 1, 
+    x: 0,
+    transition: { duration: 0.4 }
+  },
+};
+
 export function ComparisonTable() {
   return (
-    <section className="py-20 md:py-28 bg-gray-50">
+    <section className="py-20 md:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent pointer-events-none" />
+      
       <div className="container mx-auto px-4">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-14"
         >
           <span className="text-[#d4af37] font-semibold text-sm uppercase tracking-widest">Make The Smart Choice</span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-[#2d5a4a] mt-3 mb-5">
@@ -90,65 +110,76 @@ export function ComparisonTable() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="max-w-4xl mx-auto"
         >
-          <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
-            <div className="grid grid-cols-3 bg-[#2d5a4a]">
-              <div className="p-4 md:p-6 text-white font-semibold text-sm md:text-base">
+          <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+            <div className="grid grid-cols-3 bg-gradient-to-r from-[#2d5a4a] to-[#1f3a2c]">
+              <div className="p-5 md:p-6 text-white font-semibold text-sm md:text-base flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-[#d4af37] hidden md:block" />
                 What You Get
               </div>
-              <div className="p-4 md:p-6 text-center border-l border-white/20">
+              <div className="p-5 md:p-6 text-center border-l border-white/20">
                 <span className="text-[#d4af37] font-bold text-lg md:text-xl">Nesthome</span>
-                <p className="text-white/70 text-xs mt-1">Peace of Mind</p>
+                <p className="text-white/70 text-xs mt-1 hidden md:block">Peace of Mind</p>
               </div>
-              <div className="p-4 md:p-6 text-center text-white/80 border-l border-white/20 text-sm md:text-base">
+              <div className="p-5 md:p-6 text-center text-white/80 border-l border-white/20 text-sm md:text-base">
                 Traditional Builder
-                <p className="text-white/50 text-xs mt-1">High Risk</p>
+                <p className="text-white/50 text-xs mt-1 hidden md:block">High Risk</p>
               </div>
             </div>
 
-            {comparisons.map((item, index) => (
-              <motion.div
-                key={item.feature}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className={`grid grid-cols-3 ${
-                  index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                } ${index !== comparisons.length - 1 ? "border-b border-gray-100" : ""}`}
-                data-testid={`comparison-row-${index}`}
-              >
-                <div className="p-4 md:p-5 flex items-start gap-2">
-                  {item.painPoint && (
-                    <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
-                  )}
-                  <div>
-                    <p className="text-sm md:text-base font-medium text-gray-800">{item.feature}</p>
-                  </div>
-                </div>
-                <div className="p-4 md:p-5 border-l border-gray-100">
-                  <div className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Check className="w-3 h-3 text-green-600" />
+            <motion.div
+              variants={containerVariants}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true, margin: "-50px" }}
+            >
+              {comparisons.map((item, index) => (
+                <motion.div
+                  key={item.feature}
+                  variants={rowVariants}
+                  className={`grid grid-cols-3 ${
+                    index % 2 === 0 ? "bg-white" : "bg-gray-50/50"
+                  } ${index !== comparisons.length - 1 ? "border-b border-gray-100" : ""} hover:bg-[#2d5a4a]/5 transition-colors duration-300`}
+                  data-testid={`comparison-row-${index}`}
+                >
+                  <div className="p-4 md:p-5 flex items-start gap-2">
+                    {item.painPoint && (
+                      <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
+                    )}
+                    <div>
+                      <p className="text-sm md:text-base font-medium text-gray-800">{item.feature}</p>
                     </div>
-                    <p className="text-sm text-green-700">{item.nesthome}</p>
                   </div>
-                </div>
-                <div className="p-4 md:p-5 border-l border-gray-100">
-                  <div className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <X className="w-3 h-3 text-red-500" />
+                  <div className="p-4 md:p-5 border-l border-gray-100">
+                    <div className="flex items-start gap-2">
+                      <motion.div 
+                        whileHover={{ scale: 1.2 }}
+                        className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5"
+                      >
+                        <Check className="w-3 h-3 text-green-600" />
+                      </motion.div>
+                      <p className="text-sm text-green-700">{item.nesthome}</p>
                     </div>
-                    <p className="text-sm text-red-600/80">{item.traditional}</p>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                  <div className="p-4 md:p-5 border-l border-gray-100">
+                    <div className="flex items-start gap-2">
+                      <motion.div 
+                        whileHover={{ scale: 1.2 }}
+                        className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5"
+                      >
+                        <X className="w-3 h-3 text-red-500" />
+                      </motion.div>
+                      <p className="text-sm text-red-600/80">{item.traditional}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
 
           <motion.div

@@ -32,35 +32,65 @@ const badges = [
   },
 ];
 
+const containerVariants = {
+  initial: {},
+  animate: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  initial: { opacity: 0, y: 20, scale: 0.95 },
+  animate: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+  },
+};
+
 export function TrustBadges() {
   return (
-    <section className="py-8 md:py-10 bg-[#2d5a4a]">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {badges.map((badge, index) => (
+    <section className="py-10 md:py-12 bg-gradient-to-r from-[#2d5a4a] via-[#234a3c] to-[#2d5a4a] relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10">
+        <motion.div 
+          variants={containerVariants}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"
+        >
+          {badges.map((badge) => (
             <motion.div
               key={badge.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="flex flex-col items-center text-center p-4 md:p-6 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors duration-300"
+              variants={itemVariants}
+              transition={{ duration: 0.5 }}
+              whileHover={{ 
+                scale: 1.05, 
+                y: -5,
+              }}
+              className="group flex flex-col items-center text-center p-5 md:p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:border-[#d4af37]/30 transition-all duration-500 cursor-default"
               data-testid={`badge-${badge.title.toLowerCase().replace(/\s+/g, '-')}`}
             >
-              <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#d4af37] flex items-center justify-center mb-3">
-                <badge.icon className="w-6 h-6 md:w-7 md:h-7 text-[#2d5a4a]" />
-              </div>
+              <motion.div 
+                whileHover={{ rotate: [0, -10, 10, 0] }}
+                transition={{ duration: 0.5 }}
+                className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#b8962d] flex items-center justify-center mb-4 shadow-lg shadow-[#d4af37]/20 group-hover:shadow-[#d4af37]/40 transition-shadow duration-300"
+              >
+                <badge.icon className="w-7 h-7 md:w-8 md:h-8 text-[#1a3830]" />
+              </motion.div>
               <div className="text-2xl md:text-3xl font-bold text-[#d4af37] mb-1">{badge.stat}</div>
-              <div className="text-xs text-white/70 mb-2">{badge.statLabel}</div>
-              <h3 className="font-semibold text-white text-sm md:text-base mb-1">
+              <div className="text-xs text-white/60 mb-2 uppercase tracking-wider">{badge.statLabel}</div>
+              <h3 className="font-semibold text-white text-base md:text-lg mb-1">
                 {badge.title}
               </h3>
-              <p className="text-xs text-white/60">
+              <p className="text-xs text-white/50">
                 {badge.description}
               </p>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

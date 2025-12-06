@@ -1,123 +1,203 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Shield, Clock, CheckCircle } from "lucide-react";
+import { Shield, Clock, CheckCircle, ArrowRight } from "lucide-react";
 import heroImage from "@assets/generated_images/luxury_completed_family_home.png";
 
 interface HeroProps {
   onGetEstimate: () => void;
 }
 
+const fadeInUp = {
+  initial: { opacity: 0, y: 40 },
+  animate: { opacity: 1, y: 0 },
+};
+
+const staggerContainer = {
+  initial: {},
+  animate: {
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.3,
+    },
+  },
+};
+
 export function Hero({ onGetEstimate }: HeroProps) {
   return (
-    <div className="relative w-full min-h-[600px] md:min-h-[800px] overflow-hidden bg-gradient-to-b from-[#2d5a4a] to-[#1f3a2c]">
+    <div className="relative w-full min-h-[650px] md:min-h-[750px] overflow-hidden bg-gradient-to-br from-[#2d5a4a] via-[#234a3c] to-[#1a3830]">
       <div className="absolute inset-0 w-full h-full">
-        <img 
+        <motion.img 
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={{ scale: 1, opacity: 0.3 }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
           src={heroImage} 
           alt="Your Future Dream Home" 
-          className="w-full h-full object-cover opacity-35"
+          className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#2d5a4a] via-[#2d5a4a]/60 to-[#1f3a2c]/30" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 left-10 w-64 h-64 bg-[#d4af37]/5 rounded-full blur-2xl" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2d5a4a]/95 via-[#2d5a4a]/80 to-[#2d5a4a]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1a3830] via-transparent to-transparent" />
+        
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.1, 0.2, 0.1]
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-20 right-20 w-[500px] h-[500px] bg-[#d4af37]/20 rounded-full blur-3xl" 
+        />
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.3, 1],
+            opacity: [0.05, 0.1, 0.05]
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-20 left-10 w-80 h-80 bg-[#d4af37]/10 rounded-full blur-3xl" 
+        />
       </div>
 
-      <div className="relative z-10 container h-full flex flex-col justify-center items-start px-4 md:px-6 text-white max-w-5xl py-16 md:py-24">
+      <div className="relative z-10 container h-full flex flex-col justify-center items-start px-4 md:px-6 text-white max-w-6xl py-20 md:py-28">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="space-y-8"
+          variants={staggerContainer}
+          initial="initial"
+          animate="animate"
+          className="space-y-8 max-w-3xl"
         >
-          <div className="space-y-5">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-              className="inline-flex items-center gap-2 bg-[#d4af37]/20 backdrop-blur-sm px-4 py-2 rounded-full border border-[#d4af37]/30"
-            >
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-              <span className="text-[#d4af37] text-sm font-medium">Now Accepting Projects in Indore</span>
-            </motion.div>
-            
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] font-display">
-              Your Family Deserves <br className="hidden md:block" />
-              <span className="text-[#d4af37]">A Home Built Right</span>
-            </h1>
-            
-            <p className="text-lg sm:text-xl md:text-2xl text-white/90 max-w-2xl leading-relaxed">
-              Stop worrying about contractor fraud, hidden costs, and delays. 
-              <span className="text-[#d4af37] font-medium"> Build with complete peace of mind.</span>
-            </p>
-          </div>
-
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="flex flex-wrap gap-6 text-sm md:text-base"
+            variants={fadeInUp}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2.5 rounded-full border border-white/20 shadow-lg"
           >
-            <div className="flex items-center gap-2">
-              <Shield className="w-5 h-5 text-[#d4af37]" />
-              <span>Fixed Price Guarantee</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-[#d4af37]" />
-              <span>Quality Assured</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#d4af37]" />
-              <span>On-Time Delivery</span>
-            </div>
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
+            </span>
+            <span className="text-white/90 text-sm font-medium">Now Serving Indore & Nearby Areas</span>
           </motion.div>
           
-          <div className="flex flex-col sm:flex-row gap-4 pt-4">
+          <motion.h1 
+            variants={fadeInUp}
+            transition={{ duration: 0.6 }}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] font-display"
+          >
+            Your Family Deserves <br className="hidden md:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f0d78c] to-[#d4af37]">
+              A Home Built Right
+            </span>
+          </motion.h1>
+          
+          <motion.p 
+            variants={fadeInUp}
+            transition={{ duration: 0.6 }}
+            className="text-lg sm:text-xl md:text-2xl text-white/85 max-w-2xl leading-relaxed"
+          >
+            Stop worrying about contractor fraud, hidden costs, and delays. 
+            <span className="text-[#d4af37] font-medium"> Build with complete peace of mind.</span>
+          </motion.p>
+
+          <motion.div 
+            variants={fadeInUp}
+            transition={{ duration: 0.6 }}
+            className="flex flex-wrap gap-6 text-sm md:text-base"
+          >
+            {[
+              { icon: Shield, text: "Fixed Price Guarantee" },
+              { icon: CheckCircle, text: "Quality Assured" },
+              { icon: Clock, text: "On-Time Delivery" },
+            ].map((item, i) => (
+              <motion.div 
+                key={i}
+                whileHover={{ scale: 1.05, x: 5 }}
+                className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-lg backdrop-blur-sm border border-white/10"
+              >
+                <item.icon className="w-5 h-5 text-[#d4af37]" />
+                <span className="text-white/90">{item.text}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+          
+          <motion.div 
+            variants={fadeInUp}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col sm:flex-row gap-4 pt-4"
+          >
             <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.98 }}
             >
               <Button 
                 size="lg" 
                 onClick={onGetEstimate}
-                className="w-full sm:w-auto text-lg px-10 py-7 h-auto bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-bold shadow-2xl shadow-[#d4af37]/40 transition-all duration-300 group"
+                className="w-full sm:w-auto text-lg px-10 py-7 h-auto bg-gradient-to-r from-[#d4af37] to-[#e5c158] hover:from-[#e5c158] hover:to-[#d4af37] text-[#1a3830] font-bold shadow-2xl shadow-[#d4af37]/30 transition-all duration-500 group rounded-xl"
                 data-testid="hero-cta-primary"
               >
                 Get Free Consultation
-                <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </motion.div>
             <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.98 }}
             >
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="w-full sm:w-auto text-lg px-10 py-7 h-auto bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 hover:border-[#d4af37] backdrop-blur-md transition-all duration-300"
+                className="w-full sm:w-auto text-lg px-10 py-7 h-auto bg-white/5 hover:bg-white/15 text-white border-2 border-white/30 hover:border-[#d4af37] backdrop-blur-md transition-all duration-300 rounded-xl"
                 data-testid="hero-cta-secondary"
               >
-                Calculate Cost →
+                Calculate Cost
+                <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </motion.div>
-          </div>
+          </motion.div>
 
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="flex items-center gap-4 pt-6 border-t border-white/10"
+            variants={fadeInUp}
+            transition={{ duration: 0.6 }}
+            className="flex items-center gap-5 pt-8 border-t border-white/10"
           >
             <div className="flex -space-x-3">
-              <div className="w-10 h-10 rounded-full bg-[#d4af37] flex items-center justify-center text-[#2d5a4a] font-bold text-sm border-2 border-white">P</div>
-              <div className="w-10 h-10 rounded-full bg-[#2d5a4a] flex items-center justify-center text-white font-bold text-sm border-2 border-white">R</div>
-              <div className="w-10 h-10 rounded-full bg-[#d4af37] flex items-center justify-center text-[#2d5a4a] font-bold text-sm border-2 border-white">A</div>
+              {['P', 'R', 'A', 'K'].map((letter, i) => (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 1 + i * 0.1 }}
+                  className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm border-2 border-white shadow-lg ${
+                    i % 2 === 0 
+                      ? 'bg-gradient-to-br from-[#d4af37] to-[#b8962d] text-[#1a3830]' 
+                      : 'bg-[#2d5a4a] text-white'
+                  }`}
+                >
+                  {letter}
+                </motion.div>
+              ))}
             </div>
             <div className="text-sm">
-              <p className="text-white/90">Trusted by families across Indore</p>
-              <p className="text-[#d4af37] font-medium">Join them in building your dream home</p>
+              <p className="text-white/80">Trusted by families across Indore</p>
+              <p className="text-[#d4af37] font-semibold">Join them in building your dream home</p>
             </div>
           </motion.div>
         </motion.div>
       </div>
+      
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
+      >
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2"
+        >
+          <motion.div 
+            animate={{ y: [0, 12, 0], opacity: [1, 0.3, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="w-1.5 h-3 bg-[#d4af37] rounded-full"
+          />
+        </motion.div>
+      </motion.div>
     </div>
   );
 }
