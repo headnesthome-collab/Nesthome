@@ -36,13 +36,18 @@ export default function Home() {
         keywords="house construction Indore, contractors in Indore, home builder Indore, construction cost calculator, verified contractors"
         canonical="https://yourdomain.com/"
       />
-      <Hero onGetEstimate={() => setIsLeadFormOpen(true)} />
+      <Hero 
+        onGetEstimate={() => setIsLeadFormOpen(true)} 
+        onCalculateCost={() => {
+          document.getElementById('cost-calculator')?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
       
       {/* Trust Badges */}
       <TrustBadges />
       
       {/* Cost Calculator Section */}
-      <section className="py-16 md:py-24 bg-white">
+      <section id="cost-calculator" className="py-16 md:py-24 bg-white scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <span className="text-[#d4af37] font-semibold text-sm uppercase tracking-widest">Free Instant Estimate</span>

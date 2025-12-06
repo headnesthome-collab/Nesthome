@@ -5,6 +5,7 @@ import heroImage from "@assets/generated_images/luxury_completed_family_home.png
 
 interface HeroProps {
   onGetEstimate: () => void;
+  onCalculateCost?: () => void;
 }
 
 const fadeInUp = {
@@ -22,7 +23,7 @@ const staggerContainer = {
   },
 };
 
-export function Hero({ onGetEstimate }: HeroProps) {
+export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
   return (
     <div className="relative w-full min-h-[650px] md:min-h-[750px] overflow-hidden bg-gradient-to-br from-[#2d5a4a] via-[#234a3c] to-[#1a3830]">
       <div className="absolute inset-0 w-full h-full">
@@ -141,6 +142,7 @@ export function Hero({ onGetEstimate }: HeroProps) {
               <Button 
                 size="lg" 
                 variant="outline" 
+                onClick={onCalculateCost}
                 className="w-full sm:w-auto text-lg px-10 py-7 h-auto bg-white/5 hover:bg-white/15 text-white border-2 border-white/30 hover:border-[#d4af37] backdrop-blur-md transition-all duration-300 rounded-xl"
                 data-testid="hero-cta-secondary"
               >
