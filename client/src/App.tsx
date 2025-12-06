@@ -49,8 +49,14 @@ function Router() {
           <Contact />
         </Layout>
       </Route>
-      <Route path="/calculator" component={CalculatorPage} />
-      <Route component={NotFound} />
+      <Route path="/calculator">
+        <CalculatorPage />
+      </Route>
+      <Route>
+        <Layout>
+          <NotFound />
+        </Layout>
+      </Route>
     </Switch>
   );
 }
