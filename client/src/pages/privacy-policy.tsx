@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
       <div className="container px-4 md:px-6 max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 font-display">Privacy Policy</h1>
-          <p className="text-slate-500">Last Updated: December 2024</p>
+          <p className="text-slate-500">Last Updated: December 2025</p>
         </div>
 
         <div className="prose prose-slate max-w-none">

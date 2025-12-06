@@ -11,7 +11,7 @@ export default function Terms() {
       <div className="container px-4 md:px-6 max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 font-display">Terms of Use</h1>
-          <p className="text-slate-500">Last Updated: December 2024</p>
+          <p className="text-slate-500">Last Updated: December 2025</p>
         </div>
 
         <div className="bg-[#2d5a4a]/5 rounded-2xl p-6 md:p-8 mb-12 border border-[#2d5a4a]/10">
