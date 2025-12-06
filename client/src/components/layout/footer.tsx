@@ -37,8 +37,12 @@ export function Footer() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10"
         >
           <motion.div variants={itemVariants} className="space-y-6">
-            <div className="flex items-center">
-              <img src={logo} alt="Nesthome Logo" className="h-16 w-auto object-contain bg-white rounded-xl p-2 shadow-lg" />
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="Nesthome Logo" className="h-14 w-auto object-contain bg-white rounded-xl p-2 shadow-lg" />
+              <div>
+                <h3 className="font-display text-xl font-bold text-white">Nesthome</h3>
+                <p className="text-xs text-[#d4af37] font-medium">Build Your Dream</p>
+              </div>
             </div>
             <p className="text-sm text-white/70 leading-relaxed">
               Premium home construction with transparency, verified partners, and fixed pricing. Building dreams in Indore.
