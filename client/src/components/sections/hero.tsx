@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Shield, Clock, CheckCircle } from "lucide-react";
-import heroImage from "@assets/generated_images/premium_luxury_home_exterior.png";
+import heroImage from "@assets/generated_images/luxury_completed_family_home.png";
 
 interface HeroProps {
   onGetEstimate: () => void;
