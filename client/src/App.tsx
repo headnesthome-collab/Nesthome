@@ -15,6 +15,9 @@ import About from "@/pages/about";
 import Contact from "@/pages/contact";
 import AdminDashboard from "@/pages/admin";
 import CalculatorPage from "@/pages/calculator";
+import PrivacyPolicy from "@/pages/privacy-policy";
+import FAQ from "@/pages/faq";
+import Terms from "@/pages/terms";
 
 function Router() {
   return (
@@ -52,6 +55,21 @@ function Router() {
       </Route>
       <Route path="/calculator">
         <CalculatorPage />
+      </Route>
+      <Route path="/privacy-policy">
+        <Layout>
+          <PrivacyPolicy />
+        </Layout>
+      </Route>
+      <Route path="/faq">
+        <Layout>
+          <FAQ />
+        </Layout>
+      </Route>
+      <Route path="/terms">
+        <Layout>
+          <Terms />
+        </Layout>
       </Route>
       <Route>
         <Layout>

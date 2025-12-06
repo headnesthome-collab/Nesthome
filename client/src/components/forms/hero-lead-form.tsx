@@ -276,7 +276,8 @@ export function HeroLeadForm() {
           </Button>
 
           <p className="text-xs text-gray-400 text-center mt-3">
-            By submitting, you agree to our Privacy Policy
+            By submitting, you agree to our{" "}
+            <a href="/privacy-policy" className="text-[#2d5a4a] hover:underline">Privacy Policy</a>
           </p>
         </form>
       </Form>
