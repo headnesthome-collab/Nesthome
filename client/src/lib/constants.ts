@@ -115,10 +115,10 @@ export const PROCESS_STEPS = [
 ];
 
 export const WHY_CHOOSE_US = [
-  { title: "No hidden costs or last-minute surprises", icon: CheckCircle2 },
-  { title: "Milestone-based payment structure", icon: CheckCircle2 },
-  { title: "Full project tracking via digital updates", icon: CheckCircle2 },
-  { title: "Verified workforce and quality checks", icon: CheckCircle2 },
+  { title: "Clear cost planning to reduce last-minute surprises", icon: CheckCircle2 },
+  { title: "Stage-wise payment structure aligned with progress", icon: CheckCircle2 },
+  { title: "Full project visibility through digital updates", icon: CheckCircle2 },
+  { title: "Carefully vetted professionals with periodic quality checks", icon: CheckCircle2 },
 ];
 
 export const PROJECT_SNIPPETS = [
