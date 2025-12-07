@@ -74,7 +74,10 @@ export function Footer() {
             <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href}>
+                  <Link 
+                    href={link.href}
+                    data-testid={`footer-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
                     <motion.span 
                       whileHover={{ x: 5 }}
                       className="text-white/70 hover:text-[#d4af37] transition-colors cursor-pointer duration-300 flex items-center gap-1 group"
