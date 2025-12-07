@@ -1,17 +1,25 @@
 import { LeadForm } from "@/components/forms/lead-form";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, FileText, Users, Home, Shield, Wallet, Calendar, ClipboardCheck, Phone, ArrowRight, Star, Sparkles } from "lucide-react";
+import { CheckCircle, FileText, Users, Shield, Wallet, ClipboardCheck, Phone, ArrowRight, Star, Sparkles, Smartphone, Camera, MessageCircle, CreditCard, Bell } from "lucide-react";
 import { SEO } from "@/components/seo";
 import { motion } from "framer-motion";
 import architectImage from "@assets/generated_images/architect_reviewing_home_construction.png";
 import constructionImage from "@assets/generated_images/premium_construction_site.png";
 import completedHomeImage from "@assets/generated_images/luxury_completed_family_home.png";
+import appMockupImage from "@assets/generated_images/construction_tracking_app_mockup.png";
 
 const trustBadges = [
   { icon: Shield, text: "No Hidden Costs", description: "Fixed price guarantee" },
   { icon: Wallet, text: "Milestone Payments", description: "Pay only for completed work" },
-  { icon: Calendar, text: "Weekly Updates", description: "Stay informed always" },
+  { icon: Smartphone, text: "App Tracking", description: "Real-time progress updates" },
   { icon: Users, text: "Dedicated Manager", description: "Your single point of contact" },
+];
+
+const appFeatures = [
+  { icon: Camera, title: "Progress Photos", description: "Daily photos & videos of your construction site" },
+  { icon: Bell, title: "Milestone Updates", description: "Get notified when milestones are completed" },
+  { icon: CreditCard, title: "Payment Tracking", description: "View payment schedule and history" },
+  { icon: MessageCircle, title: "Direct Messaging", description: "Chat with your project manager instantly" },
 ];
 
 const detailedSteps = [
@@ -62,10 +70,10 @@ const detailedSteps = [
   },
   {
     step: 6,
-    title: "Construction & Tracking",
-    description: "Watch your dream home come to life with regular updates, photos, and quality inspections at every stage.",
-    deliverables: ["Progress photos & videos", "Quality inspection reports", "Real-time updates"],
-    icon: Home,
+    title: "Construction & App Tracking",
+    description: "Track your home construction from anywhere using our mobile app. Get daily photos, milestone updates, and chat directly with your project manager.",
+    deliverables: ["Nesthome tracking app access", "Daily progress photos", "Real-time notifications"],
+    icon: Smartphone,
     color: "from-orange-500 to-orange-600",
     image: constructionImage,
   },
@@ -143,9 +151,9 @@ export default function HowItWorks() {
                 <p className="text-white/60 text-xs mt-1">No hidden costs or surprises</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-                <CheckCircle className="w-8 h-8 text-[#d4af37] mx-auto mb-2" />
-                <h3 className="font-semibold text-white text-sm">Quality Assured</h3>
-                <p className="text-white/60 text-xs mt-1">Multi-stage inspections</p>
+                <Smartphone className="w-8 h-8 text-[#d4af37] mx-auto mb-2" />
+                <h3 className="font-semibold text-white text-sm">App Tracking</h3>
+                <p className="text-white/60 text-xs mt-1">Real-time progress updates</p>
               </div>
             </div>
           </motion.div>
@@ -260,6 +268,87 @@ export default function HowItWorks() {
                 </motion.div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* App Showcase Section */}
+      <section className="py-16 md:py-24 bg-gradient-to-br from-slate-50 to-white overflow-hidden">
+        <div className="container px-4 md:px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+            {/* Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#2d5a4a]/10 text-[#2d5a4a] rounded-full text-sm font-semibold mb-6">
+                <Smartphone className="w-4 h-4" />
+                Nesthome App
+              </span>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-[#2d5a4a] mb-4">
+                Track Your Home Construction From Anywhere
+              </h2>
+              <p className="text-gray-600 text-lg mb-8">
+                Stay connected to your project with our mobile app. Get real-time updates, photos, and communicate directly with your project team.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {appFeatures.map((feature, index) => (
+                  <motion.div
+                    key={feature.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="flex items-start gap-3 p-4 rounded-xl bg-white border border-gray-100 shadow-sm"
+                    data-testid={`app-feature-${index}`}
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-[#d4af37]/10 flex items-center justify-center flex-shrink-0">
+                      <feature.icon className="w-5 h-5 text-[#d4af37]" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-[#2d5a4a] text-sm">{feature.title}</h4>
+                      <p className="text-gray-500 text-xs mt-0.5">{feature.description}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* App Store Badges */}
+              <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
+                <div className="flex items-center gap-2 px-4 py-2 bg-[#2d5a4a] rounded-lg text-white">
+                  <Smartphone className="w-5 h-5" />
+                  <div className="text-left">
+                    <p className="text-[10px] text-white/70">Coming Soon on</p>
+                    <p className="text-sm font-semibold">App Store & Play Store</p>
+                  </div>
+                </div>
+                <p className="text-gray-500 text-sm">Get notified when we launch</p>
+              </div>
+            </motion.div>
+
+            {/* Phone Mockup */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative flex justify-center"
+            >
+              <div className="relative">
+                {/* Decorative elements */}
+                <div className="absolute -top-8 -left-8 w-32 h-32 bg-[#d4af37]/20 rounded-full blur-3xl" />
+                <div className="absolute -bottom-8 -right-8 w-40 h-40 bg-[#2d5a4a]/20 rounded-full blur-3xl" />
+                
+                {/* Phone Image */}
+                <img 
+                  src={appMockupImage} 
+                  alt="Nesthome App - Construction Tracking"
+                  className="relative z-10 w-full max-w-sm mx-auto drop-shadow-2xl"
+                  data-testid="app-mockup-image"
+                />
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
