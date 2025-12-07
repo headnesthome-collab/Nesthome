@@ -1,18 +1,11 @@
 import { LeadForm } from "@/components/forms/lead-form";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Clock, FileText, Users, Home, Shield, Wallet, Calendar, ClipboardCheck, Phone, ArrowRight, Star } from "lucide-react";
+import { CheckCircle, FileText, Users, Home, Shield, Wallet, Calendar, ClipboardCheck, Phone, ArrowRight, Star, Sparkles } from "lucide-react";
 import { SEO } from "@/components/seo";
 import { motion } from "framer-motion";
 import architectImage from "@assets/generated_images/architect_reviewing_home_construction.png";
 import constructionImage from "@assets/generated_images/premium_construction_site.png";
 import completedHomeImage from "@assets/generated_images/luxury_completed_family_home.png";
-
-const timelineOverview = [
-  { phase: "Planning", duration: "2-4 weeks", icon: FileText },
-  { phase: "Design", duration: "3-4 weeks", icon: ClipboardCheck },
-  { phase: "Construction", duration: "6-10 months", icon: Home },
-  { phase: "Handover", duration: "1-2 weeks", icon: Star },
-];
 
 const trustBadges = [
   { icon: Shield, text: "No Hidden Costs", description: "Fixed price guarantee" },
@@ -25,9 +18,8 @@ const detailedSteps = [
   {
     step: 1,
     title: "Submit Your Details",
-    description: "Share your plot size, location, budget and timeline with us through a simple form. This helps us understand your project scope.",
-    duration: "5 minutes",
-    deliverables: ["Personalized cost estimate", "Project timeline overview", "Expert callback within 24 hours"],
+    description: "Share your plot size, location, budget and requirements with us through a simple form. This helps us understand your project scope.",
+    deliverables: ["Personalized cost estimate", "Expert callback", "Project feasibility review"],
     icon: FileText,
     color: "from-blue-500 to-blue-600",
     image: null,
@@ -36,7 +28,6 @@ const detailedSteps = [
     step: 2,
     title: "Free Expert Consultation",
     description: "Our architects and project managers connect with you to understand your requirements, lifestyle needs, and design preferences.",
-    duration: "1-2 days",
     deliverables: ["1-on-1 video/phone consultation", "Requirements documentation", "Initial design direction"],
     icon: Phone,
     color: "from-purple-500 to-purple-600",
@@ -46,7 +37,6 @@ const detailedSteps = [
     step: 3,
     title: "Design & Planning",
     description: "Based on your inputs, we create detailed floor plans and 3D visualizations. You'll work closely with our architects to perfect every detail.",
-    duration: "2-4 weeks",
     deliverables: ["Custom floor plan", "3D home visualization", "Material specifications"],
     icon: ClipboardCheck,
     color: "from-amber-500 to-amber-600",
@@ -56,7 +46,6 @@ const detailedSteps = [
     step: 4,
     title: "Matched With Verified Builder",
     description: "We connect you with a trusted, background-verified local builder selected specifically for your project type and location.",
-    duration: "3-5 days",
     deliverables: ["Verified builder profile", "Past project references", "Detailed quotation"],
     icon: Users,
     color: "from-green-500 to-green-600",
@@ -65,8 +54,7 @@ const detailedSteps = [
   {
     step: 5,
     title: "Transparent Agreement",
-    description: "Sign a clear agreement with defined scope, fixed pricing, milestone payments, and guaranteed timeline with penalty clauses.",
-    duration: "2-3 days",
+    description: "Sign a clear agreement with defined scope, fixed pricing, milestone payments, and project guarantees.",
     deliverables: ["Legal agreement", "Payment schedule", "Project milestones"],
     icon: Shield,
     color: "from-teal-500 to-teal-600",
@@ -76,8 +64,7 @@ const detailedSteps = [
     step: 6,
     title: "Construction & Tracking",
     description: "Watch your dream home come to life with regular updates, photos, and quality inspections at every stage.",
-    duration: "6-10 months",
-    deliverables: ["Daily progress photos", "Quality inspection reports", "Real-time updates"],
+    deliverables: ["Progress photos & videos", "Quality inspection reports", "Real-time updates"],
     icon: Home,
     color: "from-orange-500 to-orange-600",
     image: constructionImage,
@@ -86,7 +73,6 @@ const detailedSteps = [
     step: 7,
     title: "Quality Handover",
     description: "After final inspections and quality certification, your beautiful new home is handed over to you — ready to move in.",
-    duration: "1-2 weeks",
     deliverables: ["Final quality certification", "All documentation", "Keys to your dream home"],
     icon: Star,
     color: "from-[#d4af37] to-[#c9a030]",
@@ -120,7 +106,7 @@ export default function HowItWorks() {
         description="Understand the Nesthome construction process: From sharing plot details to transparent estimates, construction tracking, and final handover."
       />
       
-      {/* Hero Section with Timeline Overview */}
+      {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-[#2d5a4a] via-[#1f4a3a] to-[#1a3830] text-white py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyem0wLTRWMjhIMjR2Mmg')] opacity-20" />
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl" />
@@ -131,53 +117,35 @@ export default function HowItWorks() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-12"
+            className="text-center max-w-4xl mx-auto"
           >
-            <span className="inline-block px-4 py-1.5 bg-[#d4af37]/20 text-[#d4af37] rounded-full text-sm font-semibold mb-4">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#d4af37]/20 text-[#d4af37] rounded-full text-sm font-semibold mb-6">
+              <Sparkles className="w-4 h-4" />
               Your Home Building Journey
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold mb-6">
               From Dream to Reality
             </h1>
-            <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8">
               A transparent, milestone-based journey to your dream home. We guide you through every stage — from first consultation to final handover.
             </p>
-          </motion.div>
-
-          {/* Timeline Overview */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="max-w-4xl mx-auto"
-          >
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-white/20">
-              <div className="text-center mb-6">
-                <h2 className="text-xl font-semibold text-[#d4af37]">Your Home in 8-14 Months</h2>
-                <p className="text-white/60 text-sm mt-1">Average timeline for a complete home construction</p>
+            
+            {/* Value Props */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
+                <Shield className="w-8 h-8 text-[#d4af37] mx-auto mb-2" />
+                <h3 className="font-semibold text-white text-sm">Verified Partners</h3>
+                <p className="text-white/60 text-xs mt-1">Background-checked builders</p>
               </div>
-              
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {timelineOverview.map((phase, index) => (
-                  <motion.div
-                    key={phase.phase}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.3 + index * 0.1 }}
-                    className="relative"
-                  >
-                    <div className="bg-white/10 rounded-xl p-4 text-center hover:bg-white/15 transition-colors">
-                      <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-[#d4af37]/20 flex items-center justify-center">
-                        <phase.icon className="w-6 h-6 text-[#d4af37]" />
-                      </div>
-                      <h3 className="font-semibold text-white text-sm mb-1">{phase.phase}</h3>
-                      <p className="text-[#d4af37] font-bold text-sm">{phase.duration}</p>
-                    </div>
-                    {index < timelineOverview.length - 1 && (
-                      <ArrowRight className="hidden md:block absolute top-1/2 -right-2 transform -translate-y-1/2 w-4 h-4 text-white/40" />
-                    )}
-                  </motion.div>
-                ))}
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
+                <Wallet className="w-8 h-8 text-[#d4af37] mx-auto mb-2" />
+                <h3 className="font-semibold text-white text-sm">Fixed Pricing</h3>
+                <p className="text-white/60 text-xs mt-1">No hidden costs or surprises</p>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
+                <CheckCircle className="w-8 h-8 text-[#d4af37] mx-auto mb-2" />
+                <h3 className="font-semibold text-white text-sm">Quality Assured</h3>
+                <p className="text-white/60 text-xs mt-1">Multi-stage inspections</p>
               </div>
             </div>
           </motion.div>
@@ -269,13 +237,7 @@ export default function HowItWorks() {
                             <step.icon className="w-6 h-6 text-white" />
                           </div>
                           <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-1 flex-wrap">
-                              <h3 className="text-xl md:text-2xl font-bold text-[#2d5a4a]">{step.title}</h3>
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 rounded-full text-xs font-medium text-gray-600">
-                                <Clock className="w-3 h-3" />
-                                {step.duration}
-                              </span>
-                            </div>
+                            <h3 className="text-xl md:text-2xl font-bold text-[#2d5a4a] mb-2">{step.title}</h3>
                             <p className="text-gray-600 leading-relaxed">{step.description}</p>
                           </div>
                         </div>
