@@ -2,8 +2,14 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { syncLeadToGoogleSheets, getSpreadsheetUrl, type LeadData } from "./google-sheets";
-import { sendLeadNotification } from "./email-notifications";
+import { sendLeadNotification, sendContactMessage } from "./email-notifications";
 import { z } from "zod";
+
+const contactSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Valid email required"),
+  message: z.string().min(1, "Message is required")
+});
 
 const leadSchema = z.object({
   id: z.string().optional(),
@@ -63,6 +69,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error saving lead:", error);
       res.status(500).json({ success: false, error: "Failed to save lead" });
+    }
+  });
+
+  // API to send contact form message
+  app.post("/api/contact", async (req, res) => {
+    try {
+      console.log("📥 Received contact message:", JSON.stringify(req.body));
+      
+      const parsed = contactSchema.safeParse(req.body);
+      if (!parsed.success) {
+        console.error("❌ Contact validation failed:", parsed.error);
+        return res.status(400).json({ success: false, error: "Invalid contact data", details: parsed.error.errors });
+      }
+      
+      const emailSent = await sendContactMessage(parsed.data);
+      
+      console.log("✅ Contact message processed | Email:", emailSent ? "✅" : "❌");
+      
+      if (!emailSent) {
+        console.error("❌ Email delivery failed for contact from:", parsed.data.email);
+        return res.status(500).json({ 
+          success: false, 
+          emailSent: false,
+          error: "Failed to send email. Please try WhatsApp instead."
+        });
+      }
+      
+      res.json({ 
+        success: true, 
+        emailSent: true
+      });
+    } catch (error) {
+      console.error("Error processing contact:", error);
+      res.status(500).json({ success: false, error: "Failed to send message" });
     }
   });
 
