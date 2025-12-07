@@ -26,7 +26,7 @@ const staggerContainer = {
 
 export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
   return (
-    <div className="relative w-full min-h-[700px] md:min-h-[800px] overflow-hidden bg-gradient-to-br from-[#2d5a4a] via-[#234a3c] to-[#1a3830]">
+    <div className="relative w-full min-h-[580px] sm:min-h-[650px] md:min-h-[750px] overflow-hidden bg-gradient-to-br from-[#2d5a4a] via-[#234a3c] to-[#1a3830]">
       <div className="absolute inset-0 w-full h-full">
         <motion.img 
           initial={{ scale: 1.1, opacity: 0 }}
@@ -57,13 +57,13 @@ export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
         />
       </div>
 
-      <div className="relative z-10 container h-full px-4 md:px-6 max-w-7xl py-16 md:py-24">
+      <div className="relative z-10 container h-full px-4 md:px-6 max-w-7xl py-10 sm:py-14 md:py-20">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16">
           <motion.div
             variants={staggerContainer}
             initial="initial"
             animate="animate"
-            className="space-y-6 md:space-y-8 flex-1 text-white"
+            className="space-y-4 sm:space-y-5 md:space-y-8 flex-1 text-white"
           >
             <motion.div 
               variants={fadeInUp}
@@ -80,9 +80,9 @@ export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
             <motion.h1 
               variants={fadeInUp}
               transition={{ duration: 0.6 }}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] font-display"
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.15] font-display"
             >
-              Your Family Deserves <br className="hidden md:block" />
+              Your Family Deserves{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f0d78c] to-[#d4af37]">
                 A Home Built Right
               </span>
@@ -91,7 +91,7 @@ export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
             <motion.p 
               variants={fadeInUp}
               transition={{ duration: 0.6 }}
-              className="text-base sm:text-lg md:text-xl text-white/85 max-w-xl leading-relaxed"
+              className="text-sm sm:text-base md:text-lg text-white/85 max-w-xl leading-relaxed"
             >
               Stop worrying about contractor fraud, hidden costs, and delays. 
               <span className="text-[#d4af37] font-medium"> Build with complete peace of mind.</span>
@@ -100,19 +100,19 @@ export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
             <motion.div 
               variants={fadeInUp}
               transition={{ duration: 0.6 }}
-              className="flex flex-wrap gap-4 text-sm"
+              className="flex flex-wrap gap-2 sm:gap-3 text-xs sm:text-sm"
             >
               {[
-                { icon: Shield, text: "Fixed Price Guarantee" },
+                { icon: Shield, text: "Fixed Price" },
                 { icon: CheckCircle, text: "Quality Assured" },
-                { icon: Clock, text: "On-Time Delivery" },
+                { icon: Clock, text: "On-Time" },
               ].map((item, i) => (
                 <motion.div 
                   key={i}
                   whileHover={{ scale: 1.05, x: 5 }}
-                  className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-lg backdrop-blur-sm border border-white/10"
+                  className="flex items-center gap-1.5 sm:gap-2 bg-white/5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg backdrop-blur-sm border border-white/10"
                 >
-                  <item.icon className="w-4 h-4 text-[#d4af37]" />
+                  <item.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#d4af37]" />
                   <span className="text-white/90">{item.text}</span>
                 </motion.div>
               ))}
@@ -179,16 +179,16 @@ export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
             <motion.div
               variants={fadeInUp}
               transition={{ duration: 0.6 }}
-              className="flex items-center gap-5 pt-4 border-t border-white/10"
+              className="flex items-center gap-3 sm:gap-5 pt-3 sm:pt-4 border-t border-white/10"
             >
-              <div className="flex -space-x-3">
+              <div className="flex -space-x-2 sm:-space-x-3">
                 {['P', 'R', 'A', 'K'].map((letter, i) => (
                   <motion.div 
                     key={i}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 1 + i * 0.1 }}
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 border-white shadow-lg ${
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm border-2 border-white shadow-lg ${
                       i % 2 === 0 
                         ? 'bg-gradient-to-br from-[#d4af37] to-[#b8962d] text-[#1a3830]' 
                         : 'bg-[#2d5a4a] text-white'
@@ -198,7 +198,7 @@ export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
                   </motion.div>
                 ))}
               </div>
-              <div className="text-sm">
+              <div className="text-xs sm:text-sm">
                 <p className="text-white/80">Trusted by families across Indore</p>
                 <p className="text-[#d4af37] font-semibold">Join them in building your dream home</p>
               </div>

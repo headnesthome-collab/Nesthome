@@ -15,14 +15,14 @@ export function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 w-full bg-white shadow-sm">
-      <div className="container flex h-18 items-center justify-between px-4 md:px-6 py-3">
-        <div className="flex items-center gap-3">
+      <div className="container flex h-16 sm:h-18 items-center justify-between px-3 sm:px-4 md:px-6 py-2 sm:py-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link href="/">
-            <span className="flex items-center gap-3 cursor-pointer">
-              <img src={logo} alt="Nesthome Logo" className="h-12 md:h-14 w-auto object-contain" />
+            <span className="flex items-center gap-2 sm:gap-3 cursor-pointer">
+              <img src={logo} alt="Nesthome Logo" className="h-10 sm:h-12 md:h-14 w-auto object-contain" />
               <div className="hidden sm:block">
-                <h1 className="font-display text-xl font-bold text-[#2d5a4a] leading-tight">Nesthome</h1>
-                <p className="text-xs text-[#d4af37] font-medium">Build Your Dream</p>
+                <h1 className="font-display text-lg sm:text-xl font-bold text-[#2d5a4a] leading-tight">Nesthome</h1>
+                <p className="text-[10px] sm:text-xs text-[#d4af37] font-medium">Build Your Dream</p>
               </div>
             </span>
           </Link>
@@ -68,17 +68,16 @@ export function Navbar() {
           </Button>
         </div>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="md:hidden flex items-center gap-1.5 sm:gap-2">
           <Button 
-            size="sm" 
             onClick={() => setIsLeadFormOpen(true)}
-            className="bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-semibold text-xs px-4"
+            className="bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-semibold text-xs px-3 sm:px-4 h-11"
           >
             Let's Build
           </Button>
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-[#2d5a4a]">
+              <Button variant="ghost" size="icon" className="text-[#2d5a4a] h-11 w-11">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>

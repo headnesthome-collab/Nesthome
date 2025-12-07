@@ -28,26 +28,26 @@ export function Footer() {
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#d4af37]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#d4af37]/5 rounded-full blur-3xl pointer-events-none" />
       
-      <div className="container px-4 md:px-6 py-16 relative z-10">
+      <div className="container px-4 md:px-6 py-10 sm:py-12 md:py-16 relative z-10">
         <motion.div 
           variants={containerVariants}
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10"
+          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10"
         >
-          <motion.div variants={itemVariants} className="space-y-6">
-            <div className="flex items-center gap-3">
-              <img src={logo} alt="Nesthome Logo" className="h-14 w-auto object-contain bg-white rounded-xl p-2 shadow-lg" />
+          <motion.div variants={itemVariants} className="space-y-4 sm:space-y-6 col-span-2 sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <img src={logo} alt="Nesthome Logo" className="h-10 sm:h-12 md:h-14 w-auto object-contain bg-white rounded-lg sm:rounded-xl p-1.5 sm:p-2 shadow-lg" />
               <div>
-                <h3 className="font-display text-xl font-bold text-white">Nesthome</h3>
-                <p className="text-xs text-[#d4af37] font-medium">Build Your Dream</p>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-white">Nesthome</h3>
+                <p className="text-[10px] sm:text-xs text-[#d4af37] font-medium">Build Your Dream</p>
               </div>
             </div>
-            <p className="text-sm text-white/70 leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
               Premium home construction with transparency, verified partners, and fixed pricing. Building dreams in Indore.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {[
                 { href: "https://wa.me/917470404685", icon: MessageCircle, label: "WhatsApp" },
                 { href: "tel:+917470404685", icon: Phone, label: "Call" },
@@ -60,18 +60,18 @@ export function Footer() {
                   rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   whileHover={{ scale: 1.1, y: -3 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-11 h-11 rounded-xl bg-white/10 hover:bg-[#d4af37] flex items-center justify-center transition-colors duration-300"
+                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-white/10 hover:bg-[#d4af37] flex items-center justify-center transition-colors duration-300"
                   aria-label={social.label}
                 >
-                  <social.icon className="w-5 h-5" />
+                  <social.icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </motion.a>
               ))}
             </div>
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <h4 className="font-semibold text-[#d4af37] mb-6 text-sm uppercase tracking-widest">Quick Links</h4>
-            <ul className="space-y-3 text-sm">
+            <h4 className="font-semibold text-[#d4af37] mb-3 sm:mb-4 md:mb-6 text-xs sm:text-sm uppercase tracking-widest">Quick Links</h4>
+            <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
@@ -89,8 +89,8 @@ export function Footer() {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <h4 className="font-semibold text-[#d4af37] mb-6 text-sm uppercase tracking-widest">Our Services</h4>
-            <ul className="space-y-3 text-sm text-white/70">
+            <h4 className="font-semibold text-[#d4af37] mb-3 sm:mb-4 md:mb-6 text-xs sm:text-sm uppercase tracking-widest">Our Services</h4>
+            <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-white/70">
               {[
                 "Home Planning & Design",
                 "Construction Support",
@@ -110,9 +110,9 @@ export function Footer() {
             </ul>
           </motion.div>
 
-          <motion.div variants={itemVariants}>
-            <h4 className="font-semibold text-[#d4af37] mb-6 text-sm uppercase tracking-widest">Contact Us</h4>
-            <ul className="space-y-4 text-sm">
+          <motion.div variants={itemVariants} className="col-span-2 sm:col-span-1">
+            <h4 className="font-semibold text-[#d4af37] mb-3 sm:mb-4 md:mb-6 text-xs sm:text-sm uppercase tracking-widest">Contact Us</h4>
+            <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm">
               <li className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
                   <Phone className="w-4 h-4 text-[#d4af37]" />
@@ -155,13 +155,13 @@ export function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="border-t border-white/10 mt-12 pt-8"
+          className="border-t border-white/10 mt-8 sm:mt-10 md:mt-12 pt-6 sm:pt-8"
         >
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-white/50">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+            <p className="text-xs sm:text-sm text-white/50">
               © {new Date().getFullYear()} Nesthome. All rights reserved.
             </p>
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-4 md:gap-6 text-sm text-white/40">
+            <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4 md:gap-6 text-xs sm:text-sm text-white/40">
               <Link href="/faq">
                 <span className="hover:text-[#d4af37] cursor-pointer transition-colors">FAQ</span>
               </Link>

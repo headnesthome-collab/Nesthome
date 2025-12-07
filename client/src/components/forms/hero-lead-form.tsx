@@ -122,7 +122,7 @@ export function HeroLeadForm() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 w-full max-w-md text-center"
+        className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-5 sm:p-6 md:p-8 w-full max-w-[340px] sm:max-w-md text-center mx-auto"
         data-testid="hero-form-success"
       >
         <div className="mb-4">
@@ -153,19 +153,19 @@ export function HeroLeadForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.5 }}
-      className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 w-full max-w-md"
+      className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-5 sm:p-6 md:p-8 w-full max-w-[340px] sm:max-w-md mx-auto"
     >
-      <div className="text-center mb-6">
-        <h3 className="text-xl md:text-2xl font-bold text-[#2d5a4a] font-display">
+      <div className="text-center mb-4 sm:mb-6">
+        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#2d5a4a] font-display">
           Talk to Our Expert
         </h3>
-        <p className="text-gray-500 text-sm mt-1">
+        <p className="text-gray-500 text-xs sm:text-sm mt-1">
           Get free consultation for your dream home
         </p>
       </div>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 sm:space-y-4">
           <FormField
             control={form.control}
             name="name"
@@ -174,7 +174,7 @@ export function HeroLeadForm() {
                 <FormControl>
                   <Input
                     placeholder="Your Name *"
-                    className="h-12 border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
+                    className="h-11 sm:h-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
                     data-testid="hero-input-name"
                     {...field}
                   />
@@ -196,7 +196,7 @@ export function HeroLeadForm() {
                     </span>
                     <Input
                       placeholder="Mobile Number *"
-                      className="h-12 pl-12 border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
+                      className="h-11 sm:h-12 pl-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
                       data-testid="hero-input-mobile"
                       maxLength={10}
                       {...field}
@@ -216,7 +216,7 @@ export function HeroLeadForm() {
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger 
-                      className="h-12 border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
+                      className="h-11 sm:h-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
                       data-testid="hero-select-city"
                     >
                       <SelectValue placeholder="Select City *" />
@@ -243,7 +243,7 @@ export function HeroLeadForm() {
                 <FormControl>
                   <Input
                     placeholder="Plot Size (sq.ft) *"
-                    className="h-12 border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
+                    className="h-11 sm:h-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
                     data-testid="hero-input-plotsize"
                     {...field}
                   />
@@ -256,7 +256,7 @@ export function HeroLeadForm() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-14 text-lg font-bold bg-gradient-to-r from-[#d4af37] to-[#e5c158] hover:from-[#e5c158] hover:to-[#d4af37] text-[#1a3830] shadow-lg transition-all duration-300 rounded-xl"
+            className="w-full h-12 sm:h-14 text-base sm:text-lg font-bold bg-gradient-to-r from-[#d4af37] to-[#e5c158] hover:from-[#e5c158] hover:to-[#d4af37] text-[#1a3830] shadow-lg transition-all duration-300 rounded-xl"
             data-testid="hero-submit-button"
           >
             {isSubmitting ? (
