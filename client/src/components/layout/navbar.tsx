@@ -68,17 +68,24 @@ export function Navbar() {
           </Button>
         </div>
 
-        <div className="md:hidden flex items-center gap-1.5 sm:gap-2">
+        <div className="md:hidden flex items-center gap-1 sm:gap-2">
+          <a 
+            href="tel:+917470404685" 
+            className="flex items-center justify-center w-10 h-10 rounded-full bg-[#2d5a4a]/10 hover:bg-[#2d5a4a]/20 transition-colors"
+            aria-label="Call us"
+          >
+            <Phone className="w-4 h-4 text-[#2d5a4a]" />
+          </a>
           <Button 
             onClick={() => setIsLeadFormOpen(true)}
-            className="bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-semibold text-xs px-3 sm:px-4 h-11"
+            className="bg-[#d4af37] hover:bg-[#e5c158] text-[#2d5a4a] font-semibold text-xs px-3 h-10 min-h-[40px]"
           >
             Let's Build
           </Button>
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-[#2d5a4a] h-11 w-11">
-                <Menu className="h-6 w-6" />
+              <Button variant="ghost" size="icon" className="text-[#2d5a4a] h-10 w-10 min-h-[40px] min-w-[40px]">
+                <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="bg-[#2d5a4a] text-white border-none w-[300px]">
