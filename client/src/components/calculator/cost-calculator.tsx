@@ -21,7 +21,8 @@ const CONSTRUCTION_RATES = {
     label: "Standard", 
     description: "Quality construction with essential finishes",
     icon: Home,
-    color: "from-gray-400 to-gray-500"
+    color: "from-gray-400 to-gray-500",
+    includes: ["Branded cement (Ultratech/ACC)", "ISI-marked steel", "Standard tiles & fittings", "Basic electrical & plumbing"]
   },
   premium: { 
     min: 1800, 
@@ -29,7 +30,8 @@ const CONSTRUCTION_RATES = {
     label: "Premium", 
     description: "Premium materials & modern finishes",
     icon: Star,
-    color: "from-blue-400 to-blue-600"
+    color: "from-blue-400 to-blue-600",
+    includes: ["Premium cement & steel", "Vitrified tiles & modern fittings", "Modular electrical switches", "Quality bathroom fixtures"]
   },
   luxury: { 
     min: 2500, 
@@ -37,7 +39,8 @@ const CONSTRUCTION_RATES = {
     label: "Luxury", 
     description: "Top-tier materials & designer finishes",
     icon: Crown,
-    color: "from-[#d4af37] to-[#b8962e]"
+    color: "from-[#d4af37] to-[#b8962e]",
+    includes: ["Top-brand materials throughout", "Italian marble/wooden flooring", "Designer fixtures & fittings", "Smart home provisions"]
   }
 };
 
@@ -298,6 +301,32 @@ export function CostCalculator({ onGetQuote }: { onGetQuote?: (data: { plotSize:
                           );
                         })}
                       </div>
+                      
+                      {/* Quality Helper Text */}
+                      <AnimatePresence mode="wait">
+                        {quality && (
+                          <motion.div
+                            key={quality}
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-100"
+                            data-testid="quality-helper-text"
+                          >
+                            <p className="text-xs font-semibold text-[#2d5a4a] mb-2">
+                              {CONSTRUCTION_RATES[quality as keyof typeof CONSTRUCTION_RATES].label} includes:
+                            </p>
+                            <div className="grid grid-cols-2 gap-1.5">
+                              {CONSTRUCTION_RATES[quality as keyof typeof CONSTRUCTION_RATES].includes.map((item, i) => (
+                                <div key={i} className="flex items-center gap-1.5">
+                                  <CheckCircle2 className="w-3 h-3 text-[#d4af37] flex-shrink-0" />
+                                  <span className="text-[11px] text-gray-600">{item}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     {/* Calculate Button */}

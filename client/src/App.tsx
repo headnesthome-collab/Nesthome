@@ -4,6 +4,8 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
+import { MobileCTABar } from "@/components/ui/mobile-cta-bar";
+import { ExitIntentPopup } from "@/components/ui/exit-intent-popup";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import NotFound from "@/pages/not-found";
 import { Layout } from "@/components/layout/layout";
@@ -89,6 +91,8 @@ function App() {
         <Toaster />
         <Router />
         <WhatsAppButton />
+        <MobileCTABar />
+        <ExitIntentPopup />
       </TooltipProvider>
     </QueryClientProvider>
   );
