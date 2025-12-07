@@ -78,26 +78,11 @@ export function WhyChooseUs() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="bg-[#2d5a4a] p-8 rounded-2xl border border-white/10 shadow-2xl"
           >
-            <h3 className="text-xl font-bold mb-4 font-display">The Nesthome Guarantee</h3>
+            <h3 className="text-xl font-bold mb-4 font-display">The Nesthome Assurance</h3>
             <div className="space-y-4 text-white/80">
               <p>
-                Construction in Tier-2 and Tier-3 cities has plagued with delays and hidden costs. We change that.
+                A simple, structured construction process built to give homeowners clarity, control, and confidence throughout their home building journey.
               </p>
-              <p>
-                Our managed marketplace ensures that every partner is vetted, every material is quality-checked, and every rupee is accounted for.
-              </p>
-              <div className="pt-4">
-                <motion.div 
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                  className="text-5xl font-bold text-[#d4af37] mb-1"
-                >
-                  100%
-                </motion.div>
-                <div className="text-sm text-white/60 uppercase tracking-wider font-semibold">Project Completion Record</div>
-              </div>
             </div>
           </motion.div>
         </div>

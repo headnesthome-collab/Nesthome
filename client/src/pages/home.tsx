@@ -6,7 +6,6 @@ import { ServicesPreview } from "@/components/sections/services-preview";
 import { WhyChooseUs } from "@/components/sections/why-choose-us";
 import { ComparisonTable } from "@/components/sections/comparison-table";
 import { ConstructionPackages } from "@/components/sections/construction-packages";
-import { ProjectSnippets } from "@/components/sections/project-snippets";
 import { CityAvailability } from "@/components/sections/city-availability";
 import { LeadForm } from "@/components/forms/lead-form";
 import { CostCalculator } from "@/components/calculator/cost-calculator";
@@ -79,7 +78,6 @@ export default function Home() {
       {/* Construction Packages */}
       <ConstructionPackages onGetQuote={() => setIsLeadFormOpen(true)} />
       
-      <ProjectSnippets />
       
       {/* Lead Form Preview Section - Urgency CTA */}
       <section className="py-20 md:py-32 bg-gradient-to-r from-[#2d5a4a] to-[#1f3a2c] text-white text-center relative overflow-hidden">
