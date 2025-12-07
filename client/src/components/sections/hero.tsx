@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Shield, Clock, CheckCircle, ArrowRight } from "lucide-react";
-import heroImage from "@assets/generated_images/luxury_completed_family_home.png";
+import heroImage from "@assets/Gemini_Generated_Image_9lwz8m9lwz8m9lwz_1765124759866.png";
 import { HeroLeadForm } from "@/components/forms/hero-lead-form";
 
 interface HeroProps {
