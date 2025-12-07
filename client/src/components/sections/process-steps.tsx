@@ -1,6 +1,6 @@
 import { PROCESS_STEPS } from "@/lib/constants";
 import { motion } from "framer-motion";
-import processImage from "@assets/generated_images/professional_indian_home_construction.png";
+import processImage from "@assets/generated_images/architect_reviewing_home_construction.png";
 
 export function ProcessSteps() {
   return (
