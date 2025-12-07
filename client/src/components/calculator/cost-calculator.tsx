@@ -159,7 +159,7 @@ export function CostCalculator({ onGetQuote }: { onGetQuote?: (data: { plotSize:
                 {/* Features */}
                 <div className="mt-8 space-y-3">
                   {[
-                    "Based on current Indore market rates",
+                    "Accurate cost breakdowns",
                     "Includes all construction phases",
                     "Customized for your requirements"
                   ].map((feature, i) => (
@@ -344,10 +344,6 @@ export function CostCalculator({ onGetQuote }: { onGetQuote?: (data: { plotSize:
                         <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
                       </Button>
                     </motion.div>
-
-                    <p className="text-xs text-center text-gray-400">
-                      Estimates are based on current Indore market rates
-                    </p>
                   </motion.div>
                 ) : estimate && (
                   <motion.div
@@ -371,9 +367,6 @@ export function CostCalculator({ onGetQuote }: { onGetQuote?: (data: { plotSize:
                       >
                         {formatCurrency(estimate.minCost)} - {formatCurrency(estimate.maxCost)}
                       </motion.p>
-                      <p className="text-white/50 text-[10px] sm:text-xs mt-2 sm:mt-3">
-                        *Based on current market rates in Indore
-                      </p>
                     </div>
 
                     {/* Details Grid */}
