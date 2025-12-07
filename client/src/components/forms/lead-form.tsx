@@ -147,8 +147,8 @@ export function LeadForm({ trigger, open, onOpenChange, initialValues }: LeadFor
       form.reset();
       
       toast({
-        title: "✅ SUBMITTED!",
-        description: "Your lead has been saved securely!",
+        title: "Thank You!",
+        description: "Thank you for reaching out. You're one step closer — we'll contact you shortly.",
       });
     } catch (error) {
       console.error("Submit error:", error);

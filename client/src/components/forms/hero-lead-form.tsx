@@ -32,12 +32,6 @@ const formSchema = z.object({
 
 const CITIES = [
   "Indore",
-  "Ujjain",
-  "Dewas",
-  "Dhar",
-  "Mhow",
-  "Pithampur",
-  "Rau",
   "Other",
 ];
 
@@ -113,7 +107,7 @@ export function HeroLeadForm() {
 
       toast({
         title: "Thank you!",
-        description: "Our expert will call you within 24 hours.",
+        description: "You're one step closer — we'll contact you shortly.",
       });
     } catch (error) {
       console.error("Submit error:", error);
@@ -139,7 +133,7 @@ export function HeroLeadForm() {
             Thank You!
           </h3>
           <p className="text-gray-600 mt-2">
-            Our expert will call you within 24 hours.
+            Thank you for reaching out. You're one step closer — we'll contact you shortly.
           </p>
         </div>
         <Button
