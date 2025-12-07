@@ -42,18 +42,11 @@ export default function Home() {
         }}
       />
       
-      {/* Trust Badges */}
+      {/* Trust Badges - Build credibility immediately */}
       <TrustBadges />
       
-      {/* Services - Show what we offer early */}
-      <ServicesPreview />
-      
-      <ValuePillars />
-      <ProcessSteps />
-      
-      {/* Cost Calculator Section */}
+      {/* Cost Calculator - Interactive engagement early */}
       <section id="cost-calculator" className="py-16 md:py-24 bg-gradient-to-b from-gray-50 to-white scroll-mt-20 relative overflow-hidden">
-        {/* Subtle background pattern */}
         <div className="absolute inset-0 opacity-30">
           <div className="absolute top-20 left-10 w-72 h-72 bg-[#2d5a4a]/5 rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#d4af37]/5 rounded-full blur-3xl" />
@@ -72,6 +65,17 @@ export default function Home() {
           <CostCalculator onGetQuote={handleCalculatorQuote} />
         </div>
       </section>
+      
+      {/* Services - Show what we offer */}
+      <ServicesPreview />
+      
+      {/* Value Pillars - Why we're different */}
+      <ValuePillars />
+      
+      {/* Process Steps - Show it's easy */}
+      <ProcessSteps />
+      
+      {/* Why Choose Us - Build confidence */}
       <WhyChooseUs />
       
       {/* Comparison Table */}
