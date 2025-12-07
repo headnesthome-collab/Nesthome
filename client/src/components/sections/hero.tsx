@@ -30,14 +30,14 @@ export function Hero({ onGetEstimate, onCalculateCost }: HeroProps) {
       <div className="absolute inset-0 w-full h-full">
         <motion.img 
           initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.25 }}
+          animate={{ scale: 1, opacity: 0.7 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
           src={heroImage} 
           alt="Your Future Dream Home" 
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2d5a4a]/95 via-[#2d5a4a]/85 to-[#2d5a4a]/70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1a3830] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2d5a4a]/75 via-[#2d5a4a]/60 to-[#2d5a4a]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1a3830]/80 via-transparent to-transparent" />
         
         <motion.div 
           animate={{ 
