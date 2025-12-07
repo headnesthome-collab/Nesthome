@@ -45,6 +45,12 @@ export default function Home() {
       {/* Trust Badges */}
       <TrustBadges />
       
+      {/* Services - Show what we offer early */}
+      <ServicesPreview />
+      
+      <ValuePillars />
+      <ProcessSteps />
+      
       {/* Cost Calculator Section */}
       <section id="cost-calculator" className="py-16 md:py-24 bg-gradient-to-b from-gray-50 to-white scroll-mt-20 relative overflow-hidden">
         {/* Subtle background pattern */}
@@ -66,10 +72,6 @@ export default function Home() {
           <CostCalculator onGetQuote={handleCalculatorQuote} />
         </div>
       </section>
-
-      <ValuePillars />
-      <ProcessSteps />
-      <ServicesPreview />
       <WhyChooseUs />
       
       {/* Comparison Table */}
