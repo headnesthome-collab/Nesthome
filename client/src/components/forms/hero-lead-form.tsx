@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { saveLead } from "@/lib/firebase";
-import { Loader2, ArrowRight, CheckCircle, User, Phone, Calendar, Sparkles } from "lucide-react";
+import { Loader2, ArrowRight, CheckCircle, User, Phone, Calendar, Sparkles, MapPin } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -47,7 +47,7 @@ export function HeroLeadForm() {
     defaultValues: {
       name: "",
       mobile: "",
-      city: "Indore",
+      city: "",
       timeline: "",
     },
   });
@@ -217,8 +217,26 @@ export function HeroLeadForm() {
               />
             </div>
 
-            {/* Hidden city field - pre-filled with Indore */}
-            <input type="hidden" {...form.register("city")} value="Indore" />
+            <FormField
+              control={form.control}
+              name="city"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <div className="relative">
+                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                      <Input
+                        placeholder="Your City"
+                        className="h-12 pl-11 text-base bg-gray-50/80 border-gray-200/80 rounded-2xl focus:border-[#d4af37] focus:ring-[#d4af37]/20 focus:bg-white transition-all"
+                        data-testid="hero-input-city"
+                        {...field}
+                      />
+                    </div>
+                  </FormControl>
+                  <FormMessage className="text-xs ml-1" />
+                </FormItem>
+              )}
+            />
 
             <FormField
               control={form.control}
