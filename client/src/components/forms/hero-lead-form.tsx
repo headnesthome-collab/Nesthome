@@ -27,12 +27,14 @@ const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
   mobile: z.string().regex(/^[6-9]\d{9}$/, "Enter valid 10-digit mobile"),
   city: z.string().min(1, "Select your city"),
-  plotSize: z.string().min(1, "Enter plot size"),
+  timeline: z.string().min(1, "Select timeline"),
 });
 
-const CITIES = [
-  "Indore",
-  "Other",
+const TIMELINE_OPTIONS = [
+  { value: "within-1-month", label: "Within 1 month" },
+  { value: "1-3-months", label: "1-3 months" },
+  { value: "3-6-months", label: "3-6 months" },
+  { value: "exploring", label: "Just exploring" },
 ];
 
 export function HeroLeadForm() {
@@ -45,8 +47,8 @@ export function HeroLeadForm() {
     defaultValues: {
       name: "",
       mobile: "",
-      city: "",
-      plotSize: "",
+      city: "Indore",
+      timeline: "",
     },
   });
 
@@ -58,11 +60,7 @@ export function HeroLeadForm() {
         name: String(values.name),
         mobile: String(values.mobile),
         city: String(values.city),
-        plotSize: String(values.plotSize),
-        budget: "Not specified",
-        projectType: "New Construction",
-        startMonth: "Not specified",
-        notes: "Submitted via Hero Form",
+        timeline: String(values.timeline),
       };
 
       const newLead = {
@@ -107,7 +105,7 @@ export function HeroLeadForm() {
 
       toast({
         title: "Thank you!",
-        description: "You're one step closer — we'll contact you shortly.",
+        description: "We'll call you shortly to discuss your dream home.",
       });
     } catch (error) {
       console.error("Submit error:", error);
@@ -133,7 +131,7 @@ export function HeroLeadForm() {
             Thank You!
           </h3>
           <p className="text-gray-600 mt-2">
-            Thank you for reaching out. You're one step closer — we'll contact you shortly.
+            We'll call you shortly to discuss your dream home.
           </p>
         </div>
         <Button
@@ -157,10 +155,10 @@ export function HeroLeadForm() {
     >
       <div className="text-center mb-4 sm:mb-6">
         <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#2d5a4a] font-display">
-          Talk to Our Expert
+          Get Free Quote
         </h3>
         <p className="text-gray-500 text-xs sm:text-sm mt-1">
-          Get free consultation for your dream home
+          Takes less than 30 seconds
         </p>
       </div>
 
@@ -213,41 +211,41 @@ export function HeroLeadForm() {
             name="city"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger 
-                      className="h-11 sm:h-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
-                      data-testid="hero-select-city"
-                    >
-                      <SelectValue placeholder="Select City *" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {CITIES.map((city) => (
-                      <SelectItem key={city} value={city}>
-                        {city}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FormMessage />
+                <FormControl>
+                  <Input
+                    value="Indore"
+                    disabled
+                    className="h-11 sm:h-12 text-base border-gray-200 bg-gray-50"
+                    data-testid="hero-input-city"
+                  />
+                </FormControl>
+                <input type="hidden" {...field} value="Indore" />
               </FormItem>
             )}
           />
 
           <FormField
             control={form.control}
-            name="plotSize"
+            name="timeline"
             render={({ field }) => (
               <FormItem>
-                <FormControl>
-                  <Input
-                    placeholder="Plot Size (sq.ft) *"
-                    className="h-11 sm:h-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
-                    data-testid="hero-input-plotsize"
-                    {...field}
-                  />
-                </FormControl>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger 
+                      className="h-11 sm:h-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
+                      data-testid="hero-select-timeline"
+                    >
+                      <SelectValue placeholder="When do you plan to start? *" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {TIMELINE_OPTIONS.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}
@@ -263,15 +261,14 @@ export function HeroLeadForm() {
               <Loader2 className="w-5 h-5 animate-spin" />
             ) : (
               <>
-                Book Free Consultation
+                Get Free Quote
                 <ArrowRight className="ml-2 w-5 h-5" />
               </>
             )}
           </Button>
 
           <p className="text-xs text-gray-400 text-center mt-3">
-            By submitting, you agree to our{" "}
-            <a href="/privacy-policy" className="text-[#2d5a4a] hover:underline">Privacy Policy</a>
+            We'll call you to discuss your project
           </p>
         </form>
       </Form>
