@@ -26,13 +26,6 @@ import { saveLead } from "@/lib/firebase";
 
 const CITIES = [
   "Indore",
-  "Dewas",
-  "Ujjain",
-  "Mhow",
-  "Pithampur",
-  "Rau",
-  "Sanwer",
-  "Other",
 ];
 
 const TIMELINE_OPTIONS = [
