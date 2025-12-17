@@ -51,7 +51,7 @@ export default function Services() {
           variants={containerVariants}
           initial="initial"
           animate="animate"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-10"
         >
           {SERVICES.map((service, index) => {
             const Icon = service.icon;
@@ -92,7 +92,7 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-gradient-to-r from-[#2d5a4a] to-[#1f3a2c] rounded-3xl p-8 md:p-12 shadow-2xl text-center max-w-3xl mx-auto"
+          className="bg-gradient-to-r from-[#2d5a4a] to-[#1f3a2c] rounded-3xl p-8 md:p-12 shadow-2xl text-center max-w-4xl mx-auto"
         >
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 font-display">Ready to Build Your Dream Home?</h2>
           <p className="text-white/80 mb-8">
