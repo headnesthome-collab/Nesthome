@@ -67,7 +67,7 @@ async function getOrCreateSpreadsheet() {
             title: 'Leads',
             gridProperties: {
               rowCount: 1000,
-              columnCount: 12
+              columnCount: 8
             }
           }
         }]
@@ -79,10 +79,10 @@ async function getOrCreateSpreadsheet() {
     if (spreadsheetId) {
       await sheets.spreadsheets.values.update({
         spreadsheetId,
-        range: 'Leads!A1:K1',
+        range: 'Leads!A1:G1',
         valueInputOption: 'RAW',
         requestBody: {
-          values: [['Date', 'Name', 'Mobile', 'City', 'Plot Size', 'Budget', 'Project Type', 'Timeline', 'Notes', 'Status', 'Lead ID']]
+          values: [['Date', 'Name', 'Mobile', 'City', 'Timeline', 'Status', 'Lead ID']]
         }
       });
       console.log('✅ Created new Nesthome Leads spreadsheet:', spreadsheetId);
@@ -100,11 +100,7 @@ export interface LeadData {
   name: string;
   mobile: string;
   city: string;
-  plotSize: string;
-  budget: string;
-  projectType: string;
-  startMonth: string;
-  notes?: string;
+  timeline: string;
   submittedAt: string;
   status: string;
 }
@@ -126,7 +122,7 @@ export async function syncLeadToGoogleSheets(lead: LeadData): Promise<boolean> {
 
     await sheets.spreadsheets.values.append({
       spreadsheetId: sheetId,
-      range: 'Leads!A:K',
+      range: 'Leads!A:G',
       valueInputOption: 'RAW',
       insertDataOption: 'INSERT_ROWS',
       requestBody: {
@@ -135,11 +131,7 @@ export async function syncLeadToGoogleSheets(lead: LeadData): Promise<boolean> {
           lead.name,
           lead.mobile,
           lead.city,
-          lead.plotSize,
-          lead.budget,
-          lead.projectType,
-          lead.startMonth,
-          lead.notes || '',
+          lead.timeline,
           lead.status,
           lead.id
         ]]

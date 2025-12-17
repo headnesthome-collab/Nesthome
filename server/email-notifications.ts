@@ -6,11 +6,7 @@ export interface LeadNotification {
   name: string;
   mobile: string;
   city: string;
-  plotSize: string;
-  budget: string;
-  projectType: string;
-  startMonth: string;
-  notes?: string;
+  timeline: string;
   submittedAt: string;
 }
 
@@ -18,6 +14,16 @@ export interface ContactMessage {
   name: string;
   email: string;
   message: string;
+}
+
+function getTimelineLabel(timeline: string): string {
+  const labels: Record<string, string> = {
+    'within-1-month': 'Within 1 month 🔥',
+    '1-3-months': '1-3 months',
+    '3-6-months': '3-6 months',
+    'exploring': 'Just exploring'
+  };
+  return labels[timeline] || timeline;
 }
 
 export async function sendLeadNotification(lead: LeadNotification): Promise<boolean> {
@@ -51,27 +57,9 @@ export async function sendLeadNotification(lead: LeadNotification): Promise<bool
                 <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.city}</td>
               </tr>
               <tr>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Plot Size</td>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.plotSize} sq.ft</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Timeline</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd; color: #d4af37; font-weight: bold;">${getTimelineLabel(lead.timeline)}</td>
               </tr>
-              <tr>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Budget</td>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd; color: #d4af37; font-weight: bold;">${lead.budget}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Project Type</td>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.projectType}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Start Timeline</td>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.startMonth}</td>
-              </tr>
-              ${lead.notes ? `
-              <tr>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Notes</td>
-                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${lead.notes}</td>
-              </tr>
-              ` : ''}
               <tr>
                 <td style="padding: 10px; font-weight: bold;">Submitted At</td>
                 <td style="padding: 10px;">${new Date(lead.submittedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</td>

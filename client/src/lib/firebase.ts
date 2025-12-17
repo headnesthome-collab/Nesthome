@@ -36,11 +36,7 @@ export interface Lead {
   name: string;
   mobile: string;
   city: string;
-  plotSize: string;
-  budget: string;
-  projectType: string;
-  startMonth: string;
-  notes?: string;
+  timeline: string;
   submittedAt: string;
   status: string;
 }

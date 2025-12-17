@@ -15,15 +15,8 @@ import { SEO } from "@/components/seo";
 
 export default function Home() {
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
-  const [calculatorData, setCalculatorData] = useState<{ plotSize?: string; notes?: string; budget?: string } | undefined>();
 
-  const handleCalculatorQuote = (data: { plotSize: string; floors: string; quality: string; estimate: string }) => {
-    // Pre-fill the lead form with calculator data
-    setCalculatorData({
-      plotSize: data.plotSize,
-      notes: `Estimate from calculator: ${data.estimate} | ${data.floors} | ${data.quality} quality`,
-      budget: data.estimate.includes("Cr") ? "1Cr+" : data.estimate.includes("50") ? "50L - 1Cr" : "30L - 50L"
-    });
+  const handleCalculatorQuote = () => {
     setIsLeadFormOpen(true);
   };
 
@@ -130,7 +123,7 @@ export default function Home() {
 
       <CityAvailability />
 
-      <LeadForm open={isLeadFormOpen} onOpenChange={setIsLeadFormOpen} initialValues={calculatorData} />
+      <LeadForm open={isLeadFormOpen} onOpenChange={setIsLeadFormOpen} />
     </div>
   );
 }

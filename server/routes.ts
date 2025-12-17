@@ -16,11 +16,7 @@ const leadSchema = z.object({
   name: z.string().min(1, "Name is required"),
   mobile: z.string().min(10, "Valid mobile required"),
   city: z.string().min(1, "City is required"),
-  plotSize: z.string().min(1, "Plot size required"),
-  budget: z.string().min(1, "Budget required"),
-  projectType: z.string().min(1, "Project type required"),
-  startMonth: z.string().min(1, "Start month required"),
-  notes: z.string().optional(),
+  timeline: z.string().min(1, "Timeline required"),
   submittedAt: z.string().optional(),
   status: z.string().optional()
 });
@@ -43,11 +39,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         name: parsed.data.name,
         mobile: parsed.data.mobile,
         city: parsed.data.city,
-        plotSize: parsed.data.plotSize,
-        budget: parsed.data.budget,
-        projectType: parsed.data.projectType,
-        startMonth: parsed.data.startMonth,
-        notes: parsed.data.notes || "",
+        timeline: parsed.data.timeline,
         submittedAt: parsed.data.submittedAt || new Date().toISOString(),
         status: parsed.data.status || "New"
       };
