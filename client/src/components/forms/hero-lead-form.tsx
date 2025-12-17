@@ -222,17 +222,24 @@ export function HeroLeadForm() {
               name="city"
               render={({ field }) => (
                 <FormItem>
-                  <FormControl>
-                    <div className="relative">
-                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                      <Input
-                        placeholder="Your City"
-                        className="h-12 pl-11 text-base bg-gray-50/80 border-gray-200/80 rounded-2xl focus:border-[#d4af37] focus:ring-[#d4af37]/20 focus:bg-white transition-all"
-                        data-testid="hero-input-city"
-                        {...field}
-                      />
-                    </div>
-                  </FormControl>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger 
+                        className="h-12 text-base bg-gray-50/80 border-gray-200/80 rounded-2xl focus:border-[#d4af37] focus:ring-[#d4af37]/20 focus:bg-white transition-all pl-4"
+                        data-testid="hero-select-city"
+                      >
+                        <div className="flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-gray-400" />
+                          <SelectValue placeholder="Your City" />
+                        </div>
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="rounded-xl">
+                      <SelectItem value="Indore" className="rounded-lg">
+                        Indore
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
                   <FormMessage className="text-xs ml-1" />
                 </FormItem>
               )}
