@@ -17,7 +17,7 @@ export function WhatsAppButton() {
       transition={{ delay: 1, type: "spring", stiffness: 200 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] rounded-full shadow-lg hover:shadow-xl transition-shadow duration-300 group"
+      className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 md:bottom-6 z-50 flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] rounded-full shadow-lg hover:shadow-xl transition-shadow duration-300 group"
       data-testid="whatsapp-button"
       aria-label="Chat on WhatsApp"
     >
