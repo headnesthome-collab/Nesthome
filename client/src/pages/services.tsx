@@ -92,15 +92,16 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-gradient-to-r from-[#2d5a4a] to-[#1f3a2c] rounded-3xl p-8 md:p-12 shadow-2xl text-center max-w-4xl mx-auto"
+          className="bg-gradient-to-r from-[#2d5a4a] to-[#1f3a2c] rounded-3xl p-8 md:p-12 shadow-2xl max-w-4xl mx-auto flex flex-col items-center justify-center"
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 font-display">Ready to Build Your Dream Home?</h2>
-          <p className="text-white/80 mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 font-display text-center">Ready to Build Your Dream Home?</h2>
+          <p className="text-white/80 mb-8 text-center max-w-xl mx-auto">
             Every project is unique. Share your requirements and get a personalized consultation.
           </p>
           <motion.div
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
+            className="flex justify-center"
           >
             <Button 
               size="lg" 
