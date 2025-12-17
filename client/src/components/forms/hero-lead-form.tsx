@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { saveLead } from "@/lib/firebase";
-import { Loader2, ArrowRight, CheckCircle } from "lucide-react";
+import { Loader2, ArrowRight, CheckCircle, User, Phone, Calendar, Sparkles } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -120,24 +120,24 @@ export function HeroLeadForm() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-5 sm:p-6 md:p-8 w-full max-w-[340px] sm:max-w-md text-center mx-auto"
+        className="backdrop-blur-xl bg-white/90 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-white/50 p-6 sm:p-8 w-full max-w-[360px] sm:max-w-sm text-center mx-auto"
         data-testid="hero-form-success"
       >
         <div className="mb-4">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <CheckCircle className="w-8 h-8 text-green-600" />
+          <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-green-500/30">
+            <CheckCircle className="w-8 h-8 text-white" />
           </div>
           <h3 className="text-xl md:text-2xl font-bold text-[#2d5a4a] font-display">
             Thank You!
           </h3>
-          <p className="text-gray-600 mt-2">
+          <p className="text-gray-600 mt-2 text-sm leading-relaxed">
             Thank you for reaching out. You're one step closer — we'll contact you shortly.
           </p>
         </div>
         <Button
           onClick={() => setIsSuccess(false)}
           variant="outline"
-          className="mt-4 border-[#2d5a4a] text-[#2d5a4a] hover:bg-[#2d5a4a] hover:text-white"
+          className="mt-4 rounded-full border-[#2d5a4a] text-[#2d5a4a] hover:bg-[#2d5a4a] hover:text-white px-6"
           data-testid="hero-form-submit-another"
         >
           Submit Another Enquiry
@@ -150,128 +150,140 @@ export function HeroLeadForm() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.5 }}
-      className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-5 sm:p-6 md:p-8 w-full max-w-[340px] sm:max-w-md mx-auto"
+      transition={{ duration: 0.6, delay: 0.3 }}
+      className="backdrop-blur-xl bg-white/95 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.15),0_0_0_1px_rgba(255,255,255,0.2)] border border-white/40 p-6 sm:p-8 w-full max-w-[360px] sm:max-w-sm mx-auto relative overflow-hidden"
     >
-      <div className="text-center mb-4 sm:mb-6">
-        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#2d5a4a] font-display">
-          Get Free Quote
-        </h3>
-        <p className="text-gray-500 text-xs sm:text-sm mt-1">
-          Takes less than 30 seconds
-        </p>
-      </div>
-
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 sm:space-y-4">
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input
-                    placeholder="Your Name *"
-                    className="h-11 sm:h-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
-                    data-testid="hero-input-name"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="mobile"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
-                      +91
-                    </span>
-                    <Input
-                      placeholder="Mobile Number *"
-                      className="h-11 sm:h-12 pl-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
-                      data-testid="hero-input-mobile"
-                      maxLength={10}
-                      {...field}
-                    />
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="city"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input
-                    value="Indore"
-                    disabled
-                    className="h-11 sm:h-12 text-base border-gray-200 bg-gray-50"
-                    data-testid="hero-input-city"
-                  />
-                </FormControl>
-                <input type="hidden" {...field} value="Indore" />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="timeline"
-            render={({ field }) => (
-              <FormItem>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger 
-                      className="h-11 sm:h-12 text-base border-gray-200 focus:border-[#2d5a4a] focus:ring-[#2d5a4a]"
-                      data-testid="hero-select-timeline"
-                    >
-                      <SelectValue placeholder="When do you plan to start? *" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {TIMELINE_OPTIONS.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full h-12 sm:h-14 text-base sm:text-lg font-bold bg-gradient-to-r from-[#d4af37] to-[#e5c158] hover:from-[#e5c158] hover:to-[#d4af37] text-[#1a3830] shadow-lg transition-all duration-300 rounded-xl"
-            data-testid="hero-submit-button"
-          >
-            {isSubmitting ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
-            ) : (
-              <>
-                Get Free Quote
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </>
-            )}
-          </Button>
-
-          <p className="text-xs text-gray-400 text-center mt-3">
-            We'll call you to discuss your project
+      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#d4af37]/20 to-transparent rounded-full blur-2xl -mr-10 -mt-10" />
+      <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[#2d5a4a]/10 to-transparent rounded-full blur-xl -ml-8 -mb-8" />
+      
+      <div className="relative z-10">
+        <div className="text-center mb-6">
+          <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#d4af37]/20 to-[#d4af37]/10 text-[#b8962e] text-xs font-semibold px-3 py-1.5 rounded-full mb-3">
+            <Sparkles className="w-3 h-3" />
+            Free Consultation
+          </div>
+          <h3 className="text-xl sm:text-2xl font-bold text-[#2d5a4a] font-display">
+            Get Free Quote
+          </h3>
+          <p className="text-gray-500 text-sm mt-1">
+            Takes less than 30 seconds
           </p>
-        </form>
-      </Form>
+        </div>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem className="sm:col-span-1">
+                    <FormControl>
+                      <div className="relative">
+                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <Input
+                          placeholder="Your Name"
+                          className="h-12 pl-11 text-base bg-gray-50/80 border-gray-200/80 rounded-2xl focus:border-[#d4af37] focus:ring-[#d4af37]/20 focus:bg-white transition-all"
+                          data-testid="hero-input-name"
+                          {...field}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage className="text-xs ml-1" />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="mobile"
+                render={({ field }) => (
+                  <FormItem className="sm:col-span-1">
+                    <FormControl>
+                      <div className="relative">
+                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <Input
+                          placeholder="Mobile Number"
+                          className="h-12 pl-11 text-base bg-gray-50/80 border-gray-200/80 rounded-2xl focus:border-[#d4af37] focus:ring-[#d4af37]/20 focus:bg-white transition-all"
+                          data-testid="hero-input-mobile"
+                          maxLength={10}
+                          {...field}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage className="text-xs ml-1" />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="city"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <div className="flex items-center h-12 px-4 bg-gray-50/80 border border-gray-200/80 rounded-2xl text-gray-600">
+                      <span className="text-sm">📍 Indore, Madhya Pradesh</span>
+                    </div>
+                  </FormControl>
+                  <input type="hidden" {...field} value="Indore" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="timeline"
+              render={({ field }) => (
+                <FormItem>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger 
+                        className="h-12 text-base bg-gray-50/80 border-gray-200/80 rounded-2xl focus:border-[#d4af37] focus:ring-[#d4af37]/20 focus:bg-white transition-all pl-4"
+                        data-testid="hero-select-timeline"
+                      >
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4 text-gray-400" />
+                          <SelectValue placeholder="When do you plan to start?" />
+                        </div>
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="rounded-xl">
+                      {TIMELINE_OPTIONS.map((option) => (
+                        <SelectItem key={option.value} value={option.value} className="rounded-lg">
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage className="text-xs ml-1" />
+                </FormItem>
+              )}
+            />
+
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full h-14 text-base font-bold bg-gradient-to-r from-[#d4af37] via-[#e5c158] to-[#d4af37] hover:from-[#e5c158] hover:via-[#d4af37] hover:to-[#e5c158] text-[#1a3830] shadow-lg shadow-[#d4af37]/25 transition-all duration-300 rounded-2xl bg-[length:200%_100%] hover:bg-right"
+              data-testid="hero-submit-button"
+            >
+              {isSubmitting ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <>
+                  Get Free Quote
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </>
+              )}
+            </Button>
+
+            <p className="text-xs text-gray-400 text-center">
+              We'll call you to discuss your project
+            </p>
+          </form>
+        </Form>
+      </div>
     </motion.div>
   );
 }
