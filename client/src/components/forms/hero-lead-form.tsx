@@ -105,7 +105,7 @@ export function HeroLeadForm() {
 
       toast({
         title: "Thank you!",
-        description: "We'll call you shortly to discuss your dream home.",
+        description: "Thank you for reaching out. You're one step closer — we'll contact you shortly.",
       });
     } catch (error) {
       console.error("Submit error:", error);
@@ -131,7 +131,7 @@ export function HeroLeadForm() {
             Thank You!
           </h3>
           <p className="text-gray-600 mt-2">
-            We'll call you shortly to discuss your dream home.
+            Thank you for reaching out. You're one step closer — we'll contact you shortly.
           </p>
         </div>
         <Button

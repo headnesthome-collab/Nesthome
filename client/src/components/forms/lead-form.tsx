@@ -125,7 +125,7 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
       
       toast({
         title: "Thank You!",
-        description: "We'll call you shortly to discuss your dream home.",
+        description: "Thank you for reaching out. You're one step closer — we'll contact you shortly.",
       });
     } catch (error) {
       console.error("Submit error:", error);
