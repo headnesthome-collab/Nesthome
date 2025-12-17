@@ -34,9 +34,9 @@ export function Footer() {
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
         >
-          <motion.div variants={itemVariants} className="space-y-4 sm:space-y-6 col-span-2 sm:col-span-2 lg:col-span-1">
+          <motion.div variants={itemVariants} className="space-y-4 sm:space-y-6 sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 sm:gap-3">
               <img src={logo} alt="Nesthome Logo" className="h-10 sm:h-12 md:h-14 w-auto object-contain bg-white rounded-lg sm:rounded-xl p-1.5 sm:p-2 shadow-lg" />
               <div>
@@ -113,7 +113,7 @@ export function Footer() {
             </ul>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="col-span-2 sm:col-span-1">
+          <motion.div variants={itemVariants} className="sm:col-span-1">
             <h4 className="font-semibold text-[#d4af37] mb-3 sm:mb-4 md:mb-6 text-xs sm:text-sm uppercase tracking-widest">Contact Us</h4>
             <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm">
               <li className="flex items-start gap-3">
