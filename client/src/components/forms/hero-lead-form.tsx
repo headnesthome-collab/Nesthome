@@ -217,20 +217,8 @@ export function HeroLeadForm() {
               />
             </div>
 
-            <FormField
-              control={form.control}
-              name="city"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <div className="flex items-center h-12 px-4 bg-gray-50/80 border border-gray-200/80 rounded-2xl text-gray-600">
-                      <span className="text-sm">📍 Indore, Madhya Pradesh</span>
-                    </div>
-                  </FormControl>
-                  <input type="hidden" {...field} value="Indore" />
-                </FormItem>
-              )}
-            />
+            {/* Hidden city field - pre-filled with Indore */}
+            <input type="hidden" {...form.register("city")} value="Indore" />
 
             <FormField
               control={form.control}
