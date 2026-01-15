@@ -24,6 +24,7 @@ import Terms from "@/pages/terms";
 function Router() {
   return (
     <Switch>
+      <Route path="/admin/:rest*" component={AdminDashboard} />
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/">
         <Layout>

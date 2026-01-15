@@ -1,8 +1,19 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
+import crypto from "crypto";
 import { storage } from "./storage";
 import { syncLeadToGoogleSheets, getSpreadsheetUrl, type LeadData } from "./google-sheets";
 import { sendLeadNotification, sendContactMessage } from "./email-notifications";
+import {
+  verifyPassword,
+  createSession,
+  validateSession,
+  destroySession,
+  updateAdminPassword,
+  getStoredAdminPasswordHash,
+  loginSchema,
+  changePasswordSchema,
+} from "./auth";
 import { z } from "zod";
 
 const contactSchema = z.object({
@@ -21,7 +32,112 @@ const leadSchema = z.object({
   status: z.string().optional()
 });
 
+// Middleware to check admin authentication
+function requireAuth(req: Request, res: Response, next: NextFunction) {
+  const sessionId = req.headers["x-session-id"] as string;
+  
+  if (!sessionId || !validateSession(sessionId)) {
+    return res.status(401).json({ 
+      success: false, 
+      error: "Unauthorized. Please login." 
+    });
+  }
+  
+  next();
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Health check endpoint
+  app.get("/api/health", (req, res) => {
+    res.json({ status: "ok", timestamp: new Date().toISOString() });
+  });
+
+  // Admin authentication endpoints
+  app.post("/api/admin/login", async (req, res) => {
+    try {
+      const parsed = loginSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ 
+          success: false, 
+          error: "Invalid request", 
+          details: parsed.error.errors 
+        });
+      }
+
+      const { password } = parsed.data;
+      const adminPasswordHash = getStoredAdminPasswordHash();
+      
+      if (!verifyPassword(password, adminPasswordHash)) {
+        return res.status(401).json({ 
+          success: false, 
+          error: "Invalid password" 
+        });
+      }
+
+      const sessionId = createSession("admin");
+      
+      res.json({ 
+        success: true, 
+        sessionId,
+        message: "Login successful" 
+      });
+    } catch (error) {
+      console.error("Login error:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Internal server error" 
+      });
+    }
+  });
+
+  app.post("/api/admin/logout", (req, res) => {
+    const sessionId = req.headers["x-session-id"] as string;
+    if (sessionId) {
+      destroySession(sessionId);
+    }
+    res.json({ success: true, message: "Logged out successfully" });
+  });
+
+  app.post("/api/admin/change-password", requireAuth, async (req, res) => {
+    try {
+      const parsed = changePasswordSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ 
+          success: false, 
+          error: "Invalid request", 
+          details: parsed.error.errors 
+        });
+      }
+
+      const { currentPassword, newPassword } = parsed.data;
+      const adminPasswordHash = getStoredAdminPasswordHash();
+      
+      if (!verifyPassword(currentPassword, adminPasswordHash)) {
+        return res.status(401).json({ 
+          success: false, 
+          error: "Current password is incorrect" 
+        });
+      }
+
+      updateAdminPassword(newPassword);
+      
+      res.json({ 
+        success: true, 
+        message: "Password updated successfully" 
+      });
+    } catch (error) {
+      console.error("Change password error:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Internal server error" 
+      });
+    }
+  });
+
+  app.get("/api/admin/verify", requireAuth, (req, res) => {
+    res.json({ success: true, authenticated: true });
+  });
+
   // API to save lead and sync to Google Sheets
   app.post("/api/leads", async (req, res) => {
     try {
@@ -112,7 +228,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // API to sync all leads to Google Sheets (bulk sync)
   app.post("/api/sync-all-leads", async (req, res) => {
     try {
-      const leads = req.body.leads as LeadData[];
+      const leads = req.body.leads;
       
       if (!leads || !Array.isArray(leads)) {
         return res.status(400).json({ success: false, error: "No leads provided" });
@@ -124,10 +240,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let failed = 0;
 
       for (const lead of leads) {
-        const success = await syncLeadToGoogleSheets(lead);
-        if (success) {
-          synced++;
-        } else {
+        try {
+          // Map lead data to the expected format
+          const leadData: LeadData = {
+            id: lead.id || crypto.randomUUID(),
+            name: lead.name || "Unknown",
+            mobile: lead.mobile || "",
+            city: lead.city || "Unknown",
+            timeline: lead.timeline || lead.startMonth || "Not specified",
+            submittedAt: lead.submittedAt || new Date().toISOString(),
+            status: lead.status || "New",
+          };
+
+          // Validate required fields
+          if (!leadData.name || !leadData.mobile || !leadData.city) {
+            console.warn(`⚠️ Skipping lead with missing required fields:`, leadData);
+            failed++;
+            continue;
+          }
+
+          const success = await syncLeadToGoogleSheets(leadData);
+          if (success) {
+            synced++;
+          } else {
+            failed++;
+          }
+        } catch (leadError) {
+          console.error("Error syncing individual lead:", leadError);
           failed++;
         }
       }
@@ -142,7 +281,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error("Error in bulk sync:", error);
-      res.status(500).json({ success: false, error: "Failed to sync leads" });
+      res.status(500).json({ 
+        success: false, 
+        error: error instanceof Error ? error.message : "Failed to sync leads" 
+      });
     }
   });
 

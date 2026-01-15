@@ -1,6 +1,33 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Lazy initialization - only create Resend instance when API key is available
+let resendInstance: Resend | null = null;
+
+function getResend(): Resend | null {
+  if (!process.env.RESEND_API_KEY) {
+    return null;
+  }
+  if (!resendInstance) {
+    resendInstance = new Resend(process.env.RESEND_API_KEY);
+  }
+  return resendInstance;
+}
+
+// Get email configuration from environment variables
+function getEmailConfig() {
+  // From address - must be from your verified domain
+  const fromEmail = process.env.RESEND_FROM_EMAIL || process.env.RESEND_FROM || 'noreply@yourdomain.com';
+  const fromName = process.env.RESEND_FROM_NAME || 'Nesthome';
+  
+  // Recipient email(s) - where to send notifications
+  const recipientEmail = process.env.RESEND_TO_EMAIL || process.env.RESEND_TO || 'prakhart819@gmail.com';
+  const recipientEmails = recipientEmail.split(',').map(email => email.trim());
+  
+  return {
+    from: `${fromName} <${fromEmail}>`,
+    to: recipientEmails,
+  };
+}
 
 export interface LeadNotification {
   name: string;
@@ -28,9 +55,17 @@ function getTimelineLabel(timeline: string): string {
 
 export async function sendLeadNotification(lead: LeadNotification): Promise<boolean> {
   try {
+    const resend = getResend();
+    if (!resend) {
+      console.warn('⚠️ Email notifications disabled: RESEND_API_KEY not configured');
+      return false;
+    }
+
+    const emailConfig = getEmailConfig();
+    
     const { data, error } = await resend.emails.send({
-      from: 'Nesthome Leads <onboarding@resend.dev>',
-      to: ['prakhart819@gmail.com'],
+      from: emailConfig.from,
+      to: emailConfig.to,
       subject: `🏠 New Lead: ${lead.name} from ${lead.city}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
@@ -93,14 +128,17 @@ export async function sendLeadNotification(lead: LeadNotification): Promise<bool
 
 export async function sendContactMessage(contact: ContactMessage): Promise<boolean> {
   try {
-    if (!process.env.RESEND_API_KEY) {
-      console.error('❌ RESEND_API_KEY not configured');
+    const resend = getResend();
+    if (!resend) {
+      console.warn('⚠️ Email notifications disabled: RESEND_API_KEY not configured');
       return false;
     }
 
+    const emailConfig = getEmailConfig();
+    
     const { data, error } = await resend.emails.send({
-      from: 'Nesthome Contact <onboarding@resend.dev>',
-      to: ['prakhart819@gmail.com'],
+      from: emailConfig.from,
+      to: emailConfig.to,
       replyTo: contact.email,
       subject: `📬 New Message from ${contact.name}`,
       html: `

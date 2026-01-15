@@ -41,16 +41,6 @@ export const SERVICES = [
     description: "You receive regular updates from the site so you have visibility into how your home is progressing.",
     icon: Smartphone,
   },
-  {
-    title: "Stage-wise Payment Structuring",
-    description: "We help structure payments across construction stages to improve clarity and reduce financial risk during execution.",
-    icon: IndianRupee,
-  },
-  {
-    title: "Quality & Timeline Oversight",
-    description: "Key stages of construction are reviewed to identify issues early and reduce delays or rework later.",
-    icon: ClipboardCheck,
-  }
 ];
 
 export const VALUE_PILLARS = [

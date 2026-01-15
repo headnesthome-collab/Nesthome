@@ -4,3 +4,40 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Google Service Account credentials
+service-account*.json
+google-credentials*.json
+*-credentials.json
+*-service-account.json
+**/service-account*.json
+**/google-credentials*.json
+
+# Firebase credentials (if stored as files)
+firebase-service-account.json
+firebase-adminsdk*.json
+
+# Logs
+*.log
+logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

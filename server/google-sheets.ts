@@ -1,62 +1,84 @@
 import { google } from 'googleapis';
 
-let connectionSettings: any;
-
-async function getAccessToken() {
-  if (connectionSettings && connectionSettings.settings.expires_at && new Date(connectionSettings.settings.expires_at).getTime() > Date.now()) {
-    return connectionSettings.settings.access_token;
-  }
-  
-  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
-  const xReplitToken = process.env.REPL_IDENTITY 
-    ? 'repl ' + process.env.REPL_IDENTITY 
-    : process.env.WEB_REPL_RENEWAL 
-    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
-    : null;
-
-  if (!xReplitToken) {
-    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
-  }
-
-  connectionSettings = await fetch(
-    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=google-sheet',
-    {
-      headers: {
-        'Accept': 'application/json',
-        'X_REPLIT_TOKEN': xReplitToken
-      }
-    }
-  ).then(res => res.json()).then(data => data.items?.[0]);
-
-  const accessToken = connectionSettings?.settings?.access_token || connectionSettings.settings?.oauth?.credentials?.access_token;
-
-  if (!connectionSettings || !accessToken) {
-    throw new Error('Google Sheet not connected');
-  }
-  return accessToken;
-}
-
-async function getUncachableGoogleSheetClient() {
-  const accessToken = await getAccessToken();
-
-  const oauth2Client = new google.auth.OAuth2();
-  oauth2Client.setCredentials({
-    access_token: accessToken
-  });
-
-  return google.sheets({ version: 'v4', auth: oauth2Client });
-}
-
+let sheetsClient: any = null;
 let spreadsheetId: string | null = null;
 
+// Initialize Google Sheets client using Service Account
+async function getGoogleSheetsClient() {
+  if (sheetsClient) {
+    return sheetsClient;
+  }
+
+  try {
+    // Option 1: Use Service Account JSON file path
+    const serviceAccountPath = process.env.GOOGLE_SERVICE_ACCOUNT_PATH;
+    
+    // Option 2: Use Service Account credentials from environment variables
+    const serviceAccountEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+    const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n');
+    
+    // Option 3: Use Service Account JSON as string
+    const serviceAccountJson = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+
+    let auth: any;
+
+    if (serviceAccountPath) {
+      // Load from file
+      const serviceAccount = await import(serviceAccountPath);
+      auth = new google.auth.GoogleAuth({
+        credentials: serviceAccount,
+        scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+      });
+    } else if (serviceAccountEmail && privateKey) {
+      // Use environment variables
+      auth = new google.auth.GoogleAuth({
+        credentials: {
+          client_email: serviceAccountEmail,
+          private_key: privateKey,
+        },
+        scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+      });
+    } else if (serviceAccountJson) {
+      // Parse JSON string from environment
+      const credentials = JSON.parse(serviceAccountJson);
+      auth = new google.auth.GoogleAuth({
+        credentials: credentials,
+        scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+      });
+    } else {
+      throw new Error(
+        'Google Sheets credentials not configured. ' +
+        'Please set GOOGLE_SERVICE_ACCOUNT_EMAIL and GOOGLE_PRIVATE_KEY, ' +
+        'or GOOGLE_SERVICE_ACCOUNT_JSON, or GOOGLE_SERVICE_ACCOUNT_PATH in your .env file.'
+      );
+    }
+
+    sheetsClient = google.sheets({ version: 'v4', auth });
+    console.log('✅ Google Sheets client initialized');
+    return sheetsClient;
+  } catch (error) {
+    console.error('Error initializing Google Sheets client:', error);
+    throw error;
+  }
+}
+
 async function getOrCreateSpreadsheet() {
-  const sheets = await getUncachableGoogleSheetClient();
-  
   if (spreadsheetId) {
     return spreadsheetId;
   }
 
+  // Check if spreadsheet ID is provided in environment
+  const envSpreadsheetId = process.env.GOOGLE_SPREADSHEET_ID;
+  if (envSpreadsheetId) {
+    spreadsheetId = envSpreadsheetId;
+    console.log('✅ Using configured spreadsheet ID:', spreadsheetId);
+    return spreadsheetId;
+  }
+
+  // Otherwise, create a new spreadsheet
   try {
+    const sheets = await getGoogleSheetsClient();
+    
     const response = await sheets.spreadsheets.create({
       requestBody: {
         properties: {
@@ -77,6 +99,7 @@ async function getOrCreateSpreadsheet() {
     spreadsheetId = response.data.spreadsheetId || null;
     
     if (spreadsheetId) {
+      // Set up headers
       await sheets.spreadsheets.values.update({
         spreadsheetId,
         range: 'Leads!A1:G1',
@@ -86,6 +109,7 @@ async function getOrCreateSpreadsheet() {
         }
       });
       console.log('✅ Created new Nesthome Leads spreadsheet:', spreadsheetId);
+      console.log('📝 Add this to your .env file: GOOGLE_SPREADSHEET_ID=' + spreadsheetId);
     }
     
     return spreadsheetId;
@@ -107,7 +131,7 @@ export interface LeadData {
 
 export async function syncLeadToGoogleSheets(lead: LeadData): Promise<boolean> {
   try {
-    const sheets = await getUncachableGoogleSheetClient();
+    const sheets = await getGoogleSheetsClient();
     const sheetId = await getOrCreateSpreadsheet();
     
     if (!sheetId) {

@@ -1,6 +1,40 @@
+// Load environment variables from .env file
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+try {
+  const envPath = join(__dirname, "..", ".env");
+  const envFile = readFileSync(envPath, "utf-8");
+  const envLines = envFile.split("\n");
+  
+  for (const line of envLines) {
+    const trimmedLine = line.trim();
+    // Skip empty lines and comments
+    if (!trimmedLine || trimmedLine.startsWith("#")) continue;
+    
+    const [key, ...valueParts] = trimmedLine.split("=");
+    if (key && valueParts.length > 0) {
+      const value = valueParts.join("=").trim();
+      // Remove quotes if present
+      const cleanValue = value.replace(/^["']|["']$/g, "");
+      if (!process.env[key.trim()]) {
+        process.env[key.trim()] = cleanValue;
+      }
+    }
+  }
+  console.log("✅ Environment variables loaded from .env file");
+} catch (error) {
+  console.warn("⚠️  Could not load .env file (this is okay if using system environment variables)");
+}
+
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { initializeAdminPassword } from "./auth";
 
 const app = express();
 
@@ -15,6 +49,19 @@ app.use(express.json({
   }
 }));
 app.use(express.urlencoded({ extended: false }));
+
+// Security headers
+app.use((req, res, next) => {
+  // Prevent clickjacking
+  res.setHeader("X-Frame-Options", "DENY");
+  // Prevent MIME type sniffing
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  // XSS protection
+  res.setHeader("X-XSS-Protection", "1; mode=block");
+  // Referrer policy
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  next();
+});
 
 app.use((req, res, next) => {
   const start = Date.now();
@@ -47,6 +94,9 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Initialize admin password
+  initializeAdminPassword();
+  
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
@@ -71,11 +121,19 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
+  
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    if (err.code === 'EADDRINUSE') {
+      log(`⚠️  Port ${port} is already in use. Please:`);
+      log(`   1. Kill the process using: kill -9 $(lsof -ti:${port})`);
+      log(`   2. Or use a different port: PORT=5001 npm run dev`);
+      process.exit(1);
+    } else {
+      throw err;
+    }
+  });
+  
+  server.listen(port, "0.0.0.0", () => {
     log(`serving on port ${port}`);
   });
 })();
