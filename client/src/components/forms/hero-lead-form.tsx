@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { saveLead } from "@/lib/firebase";
+import { apiUrl } from "@/lib/api-config";
 import { Loader2, ArrowRight, CheckCircle, User, Phone, Calendar, Sparkles, MapPin } from "lucide-react";
 
 const formSchema = z.object({
@@ -76,7 +77,7 @@ export function HeroLeadForm() {
       const updatedLeads = [newLead, ...existingLeads];
       localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
 
-      fetch("/api/leads", {
+      fetch(apiUrl("api/leads"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newLead),

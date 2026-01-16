@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Trash2, RefreshCw, Search, Download, Edit, Eye, ExternalLink } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getLeads, deleteLead, updateLeadStatus } from "@/lib/firebase";
+import { apiUrl } from "@/lib/api-config";
 import { format } from "date-fns";
 
 interface Lead {
@@ -173,10 +174,10 @@ export default function AdminLeads() {
         status: lead.status || "New",
       }));
 
-      const apiUrl = "/api/sync-all-leads";
-      console.log("Syncing leads to:", apiUrl, "Total leads:", formattedLeads.length);
+      const syncUrl = apiUrl("api/sync-all-leads");
+      console.log("Syncing leads to:", syncUrl, "Total leads:", formattedLeads.length);
 
-      const response = await fetch(apiUrl, {
+      const response = await fetch(syncUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ leads: formattedLeads }),
@@ -332,7 +333,7 @@ export default function AdminLeads() {
             className="bg-green-600 hover:bg-green-700 text-white"
             onClick={async () => {
               try {
-                const res = await fetch("/api/spreadsheet-url");
+                const res = await fetch(apiUrl("api/spreadsheet-url"));
                 const data = await res.json();
                 if (data.url) {
                   window.open(data.url, "_blank");

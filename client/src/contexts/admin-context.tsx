@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { apiUrl } from "@/lib/api-config";
 
 interface AdminContextType {
   isAuthenticated: boolean;
@@ -27,7 +28,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const verifySession = async (session: string) => {
     try {
-      const response = await fetch("/api/admin/verify", {
+      const response = await fetch(apiUrl("api/admin/verify"), {
         headers: {
           "x-session-id": session,
         },
@@ -52,7 +53,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const login = async (password: string): Promise<boolean> => {
     try {
-      const response = await fetch("/api/admin/login", {
+      const response = await fetch(apiUrl("api/admin/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
@@ -88,7 +89,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const logout = async (): Promise<void> => {
     try {
       if (sessionId) {
-        await fetch("/api/admin/logout", {
+        await fetch(apiUrl("api/admin/logout"), {
           method: "POST",
           headers: {
             "x-session-id": sessionId,
@@ -119,7 +120,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         return false;
       }
 
-      const response = await fetch("/api/admin/change-password", {
+      const response = await fetch(apiUrl("api/admin/change-password"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

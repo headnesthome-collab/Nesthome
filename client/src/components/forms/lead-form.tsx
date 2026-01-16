@@ -23,6 +23,7 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { saveLead } from "@/lib/firebase";
+import { apiUrl } from "@/lib/api-config";
 
 const CITIES = [
   "Indore",
@@ -93,7 +94,7 @@ export function LeadForm({ trigger, open, onOpenChange }: LeadFormProps) {
       localStorage.setItem("nesthome_leads", JSON.stringify(updatedLeads));
       console.log("✅ LEAD SAVED TO LOCALSTORAGE:", updatedLeads);
       
-      fetch("/api/leads", {
+      fetch(apiUrl("api/leads"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newLead)

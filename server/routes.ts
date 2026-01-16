@@ -260,9 +260,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
 
           const success = await syncLeadToGoogleSheets(leadData);
-          if (success) {
-            synced++;
-          } else {
+        if (success) {
+          synced++;
+        } else {
             failed++;
           }
         } catch (leadError) {

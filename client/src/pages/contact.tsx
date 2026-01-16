@@ -7,6 +7,7 @@ import { Mail, Phone, MapPin, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { SEO } from "@/components/seo";
 import { useState } from "react";
+import { apiUrl } from "@/lib/api-config";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -22,7 +23,7 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(apiUrl("api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)

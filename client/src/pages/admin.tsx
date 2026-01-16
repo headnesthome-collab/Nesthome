@@ -13,7 +13,7 @@ function AdminRoutes() {
 
   if (!isAuthenticated) {
     return <AdminLogin />;
-  }
+    }
 
   const renderContent = () => {
     if (location === "/admin/leads") {
