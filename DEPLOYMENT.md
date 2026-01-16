@@ -1,6 +1,12 @@
-# Deployment Guide: Vercel (Frontend) + Railway (Backend)
+# Deployment Guide: Vercel (Frontend) + Backend Hosting
 
-This guide will help you deploy the Nesthome website with the frontend on Vercel and the backend on Railway.
+This guide will help you deploy the Nesthome website with the frontend on Vercel and the backend on a hosting service.
+
+**Note:** Railway's free tier only allows database deployments. For free backend hosting, see `DEPLOYMENT_ALTERNATIVES.md` for options like Render, Fly.io, or Cyclic.
+
+## 🆓 Recommended: Render (Free Tier Available)
+
+See `DEPLOYMENT_ALTERNATIVES.md` for detailed Render setup, or continue below for Railway (paid) setup.
 
 ## 📋 Prerequisites
 
